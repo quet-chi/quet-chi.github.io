@@ -10699,7 +10699,8 @@ function bindTabs(){document.querySelectorAll('[data-tab]').forEach(b=>b.onclick
 const icoBg=k=>{const c=TKC[k];return c?`background:${c}26`:'';};
 function home(){
   const s=stats(),now=new Date(),T=today();
-  const L=TXV().slice().sort((a,b)=>b.ts-a.ts).slice(0,60),dayT={},SY=syncCfg()?syncCfg().sent||{}:null;
+  /* 06/12: bản vợ chỉ hiện khoản của THÁNG NÀY (đủ cả tháng, không cắt 60); tháng cũ xem ở Thống kê */
+  const L=(VO?TXV().filter(x=>x.d.slice(0,7)===T.slice(0,7)).sort((a,b)=>b.ts-a.ts):TXV().slice().sort((a,b)=>b.ts-a.ts).slice(0,60)),dayT={},SY=syncCfg()?syncCfg().sent||{}:null;
   L.forEach(x=>{if(!notSpend(x.cat))dayT[x.d]=(dayT[x.d]||0)+mineOf(x);});
   /* 7 ngày gần nhất cho biểu đồ nhỏ */
   const d7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
@@ -10737,8 +10738,8 @@ function home(){
     ${(()=>{const due=recDue();return due.length?`<div class="due"><div class="dueh">⏰ Đến hạn</div>${due.map(r=>`<div class="duer"><span>${cat(r.cat)[2]}</span><span class="n">${esc(D.hide&&(r.cat==='giadinh'||r.cat==='bieu')?SH[r.cat]:r.name)}<small>ngày ${r.day} · ${wName(r.via||'mb')}</small></span><b>${short(r.amt)}</b><button data-rw="${r.id}">Ghi</button><button class="sk" data-rs="${r.id}">Bỏ</button></div>`).join('')}</div>`:'';})()}
     ${true?'':(()=>{const ws=WALLETS.map(([k,n,ic])=>({k,n,ic,i:wInfo(k)})).filter(w=>w.i);
       return `<div class="wstrip">${ws.map(w=>`<button class="wcard" data-wv="${w.k}"><span>${w.ic} ${w.n}</span><b>${money(w.i.bal)}</b></button>`).join('')}<button class="wcard add" data-wv="">${ws.length?'＋':'💼 Thêm số dư ví'}</button></div>`;})()}
-    <div class="lh"><span>Giao dịch gần đây</span>${L.length?'<small class="lhh">chạm để sửa · vuốt trái để xoá</small>':''}</div>
-    ${L.length?list:syncCfg()?'<div class="empty">Chưa có khoản nào.<br>Lần tới trả tiền, bấm nút <b>Quét</b> ở giữa thanh dưới.</div>'
+    <div class="lh"><span>${VO?'Giao dịch tháng '+(now.getMonth()+1):'Giao dịch gần đây'}</span>${L.length?'<small class="lhh">chạm để sửa · vuốt trái để xoá</small>':''}</div>
+    ${L.length?list:VO&&D.tx.length?'<div class="empty">Tháng này chưa có khoản nào.<br>Khoản tháng trước xem ở <b>Thống kê</b>.</div>':syncCfg()?'<div class="empty">Chưa có khoản nào.<br>Lần tới trả tiền, bấm nút <b>Quét</b> ở giữa thanh dưới.</div>'
       :`<div class="empty">Sổ ở chỗ này đang trống.<br>Đã dùng app ở chỗ khác (icon khác, Safari)?<br><button class="cta" id="pullsy" style="margin-top:14px">☁ Bật đồng bộ để kéo dữ liệu về</button></div>`}
   </div>${tabbar('so')}`;
   bindTabs();
