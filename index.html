@@ -12106,7 +12106,7 @@ function monPut(y){y.u=Date.now();D.mon=D.mon||[];const i=D.mon.findIndex(x=>x.i
 function monList(){const f=S.mf||'all',q=monQn(S.mq||''),el=$('mlist');if(!el)return;const L=monL();
   const R=L.filter(y=>(f==='all'||(f==='chua'&&!y.da)||(f==='da'&&y.da)||(f==='thich'&&y.thich))&&(!q||monQn([y.ten,y.nl,y.cach,y.gc,y.nguon].join(' ')).includes(q)))
     .sort((a,b)=>(b.tao||0)-(a.tao||0));
-  el.innerHTML=!L.length?'<div class="empty">Sổ món còn trống.<br>Đang xem TV, lướt TikTok thấy món ngon — bấm <b>＋ Ghi món</b> ghi liền kẻo quên.</div>'
+  el.innerHTML=!L.length?'<div class="empty">Sổ món của Xuỳ còn trống.<br>Đang xem TV, lướt TikTok thấy món ngon — bấm <b>＋ Ghi món</b> ghi liền kẻo quên.</div>'
     :!R.length?'<div class="empty">Không thấy món nào khớp.</div>'
     :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow" data-mon="${esc(y.id)}"><div class="ic mth">${a?`<img src="${a}" alt="">`:esc((y.ten||'?').trim().charAt(0).toUpperCase())}</div>
       <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[y.nguon?esc(y.nguon):'',y.da?'<span style="color:var(--accent)">đã nấu '+monD(y.daNgay)+'</span>':'ghi '+monD(y.tao)].filter(Boolean).join(' · ')}</div></div>
@@ -12115,7 +12115,7 @@ function monList(){const f=S.mf||'all',q=monQn(S.mq||''),el=$('mlist');if(!el)re
 function monView(){const L=monL(),chua=L.filter(y=>!y.da).length,f=S.mf||'all';
   const chip=(v,l)=>`<button class="fc${f===v?' on':''}" data-mf="${v}">${l}</button>`;
   $('app').innerHTML=`<div class="wrap">
-    <div class="top"><b>Sổ món</b><span>${L.length?L.length+' món · '+chua+' chờ nấu':''}</span></div>
+    <div class="top"><b>Sổ món của Xuỳ</b><span>${L.length?L.length+' món · '+chua+' chờ nấu':''}</span></div>
     <input class="msq" id="mq" type="search" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm món" value="${esc(S.mq||'')}">
     <div class="mch">${chip('all','Tất cả')}${chip('chua','Chưa nấu')}${chip('da','Đã nấu')}${chip('thich','★ Ưng')}</div>
     ${chua>=2?'<button class="mrand" id="mrand">🎲 Hôm nay nấu gì?<small>Bốc ngẫu nhiên một món chưa nấu</small></button>':''}
