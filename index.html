@@ -429,6 +429,8 @@ html.vo .tabs{background:rgba(255,247,250,.88);grid-template-columns:repeat(6,1f
 .mrow{grid-template-columns:46px 1fr auto}.mst{color:#E8A317;font-size:1.1rem}
 .msq{display:block;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 12px;font:500 16px -apple-system,system-ui,sans-serif}
 .mch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.mch1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.mch1::-webkit-scrollbar{display:none}.mch1 .fc{padding:9px 14px;font-size:.84rem}
+.mten{font-size:1.15rem!important;font-weight:700!important;padding:14px!important;margin-top:8px}.msrc .fc{padding:9px 14px;font-size:.84rem}
 .mfab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:13;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;padding:14px 20px;border-radius:99px;box-shadow:0 8px 22px rgba(230,73,128,.35)}
 .mrand{display:block;width:100%;text-align:left;margin:10px 0 2px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--accent);background:rgba(230,73,128,.06);color:var(--ink);font-weight:700}.mrand small{display:block;font-weight:500;color:var(--ink3);font-size:.76rem}
 .mta{min-height:110px;font:500 16px/1.5 -apple-system,system-ui,sans-serif;margin-top:6px}
@@ -12105,31 +12107,31 @@ const monUrl=v=>typeof v==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(v)?v:'';
 const monQn=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
 const monD=t=>{if(!t)return'';const d=new Date(t);return pad2(d.getDate())+'/'+pad2(d.getMonth()+1);};
 function monPut(y){y.u=Date.now();D.mon=D.mon||[];const i=D.mon.findIndex(x=>x.id===y.id);if(i<0)D.mon.push(y);else D.mon[i]=y;save();}
-function monList(){const f=S.mf||'all',q=monQn(S.mq||''),lo=S.ml||'',el=$('mlist');if(!el)return;const L=monL();
-  const R=L.filter(y=>(f==='all'||(f==='chua'&&!y.da)||(f==='da'&&y.da)||(f==='thich'&&y.thich))&&(!lo||monLo(y).includes(lo))&&(!q||monQn([y.ten,y.nl,y.cach,y.gc,y.nguon,monLo(y).join(' ')].join(' ')).includes(q)))
+/* 07/12 Mau: "simple dễ thao tác" → một hàng lọc duy nhất (Tất cả · Chưa nấu · Ưng · các loại), bốc món thành nút nhỏ trên đầu */
+function monList(){const f=S.mf||'all',q=monQn(S.mq||''),el=$('mlist');if(!el)return;const L=monL();
+  const R=L.filter(y=>(f==='all'||(f==='chua'&&!y.da)||(f==='thich'&&y.thich)||(f.startsWith('lo:')&&monLo(y).includes(f.slice(3))))&&(!q||monQn([y.ten,y.nl,y.cach,y.gc,y.nguon,monLo(y).join(' ')].join(' ')).includes(q)))
     .sort((a,b)=>(b.tao||0)-(a.tao||0));
-  el.innerHTML=!L.length?'<div class="empty">Sổ món của Xuỳ còn trống.<br>Đang xem TV, lướt TikTok thấy món ngon — bấm <b>＋ Ghi món</b> ghi liền kẻo quên.</div>'
-    :!R.length?'<div class="empty">Không thấy món nào khớp.</div>'
+  el.innerHTML=!L.length?'<div class="empty">Chưa có món nào.<br>Thấy món ngon thì bấm <b>＋ Ghi món</b> nhé.</div>'
+    :!R.length?'<div class="empty">Không thấy món nào.</div>'
     :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow" data-mon="${esc(y.id)}"><div class="ic mth">${a?`<img src="${a}" alt="">`:esc((y.ten||'?').trim().charAt(0).toUpperCase())}</div>
-      <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[monLo(y).map(esc).join(', '),y.nguon?esc(y.nguon):'',y.da?'<span style="color:var(--accent)">đã nấu '+monD(y.daNgay)+'</span>':'ghi '+monD(y.tao)].filter(Boolean).join(' · ')}</div></div>
+      <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[monLo(y).map(esc).join(', '),y.da?'<span style="color:var(--accent)">✓ đã nấu</span>':''].filter(Boolean).join(' · ')}</div></div>
       <div class="r">${y.thich?'<span class="mst" aria-label="ưng">★</span>':''}</div></button>`;}).join('');
-  el.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{S={v:'mond',id:b.dataset.mon,mf:S.mf,mq:S.mq,ml:S.ml};render();});}
-function monView(){const L=monL(),chua=L.filter(y=>!y.da).length,f=S.mf||'all';
-  const chip=(v,l)=>`<button class="fc${f===v?' on':''}" data-mf="${v}">${l}</button>`;
+  el.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{S={v:'mond',id:b.dataset.mon,mf:S.mf,mq:S.mq};render();});}
+function monView(){const L=monL(),chua=L.filter(y=>!y.da).length;let f=S.mf||'all';
+  const lo=MON_LOAI.filter(n=>L.some(y=>monLo(y).includes(n))).concat([...new Set(L.flatMap(monLo))].filter(n=>!MON_LOAI.includes(n)));
+  if(f.startsWith('lo:')&&!lo.includes(f.slice(3)))f=S.mf='all';
+  const chip=(v,l)=>`<button class="fc${f===v?' on':''}" data-mf="${esc(v)}">${l}</button>`;
   $('app').innerHTML=`<div class="wrap">
-    <div class="top"><b>Sổ món của Xuỳ</b><span>${L.length?L.length+' món · '+chua+' chờ nấu':''}</span></div>
-    <input class="msq" id="mq" type="search" placeholder="Tìm món, nguyên liệu…" aria-label="Tìm món" value="${esc(S.mq||'')}">
-    <div class="mch">${chip('all','Tất cả')}${chip('chua','Chưa nấu')}${chip('da','Đã nấu')}${chip('thich','★ Ưng')}</div>
-    ${(()=>{const co=MON_LOAI.filter(n=>L.some(y=>monLo(y).includes(n))).concat([...new Set(L.flatMap(monLo))].filter(n=>!MON_LOAI.includes(n)));return co.length?`<div class="mch" style="margin-top:0">${co.map(n=>`<button class="fc${S.ml===n?' on':''}" data-ml="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:'';})()}
-    ${chua>=2?'<button class="mrand" id="mrand">🎲 Hôm nay nấu gì?<small>Bốc ngẫu nhiên một món chưa nấu</small></button>':''}
+    <div class="top"><b>Sổ món của Xuỳ</b>${chua>=2?'<button class="chipb" id="mrand">🎲 Nấu gì đây?</button>':''}</div>
+    ${L.length>3?`<input class="msq" id="mq" type="search" placeholder="Tìm món…" aria-label="Tìm món" value="${esc(S.mq||'')}">`:''}
+    ${L.length?`<div class="mch mch1">${chip('all','Tất cả')}${chip('chua','Chưa nấu')}${chip('thich','★ Ưng')}${lo.map(n=>chip('lo:'+n,esc(n))).join('')}</div>`:''}
     <div id="mlist"></div><div style="height:70px"></div>
   </div><button class="mfab" id="madd">＋ Ghi món</button>${tabbar('mon')}`;
   bindTabs();monList();
-  $('mq').oninput=e=>{S.mq=e.target.value;monList();};
+  if($('mq'))$('mq').oninput=e=>{S.mq=e.target.value;monList();};
   document.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{S.mf=b.dataset.mf;document.querySelectorAll('[data-mf]').forEach(x=>x.classList.toggle('on',x===b));monList();});
-  document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{S.ml=S.ml===b.dataset.ml?'':b.dataset.ml;document.querySelectorAll('[data-ml]').forEach(x=>x.classList.toggle('on',x.dataset.ml===S.ml));monList();});
-  $('madd').onclick=()=>{S={v:'monf',mf:S.mf,mq:S.mq,ml:S.ml};render();};
-  if($('mrand'))$('mrand').onclick=()=>{const c=monL().filter(y=>!y.da);if(c.length){S={v:'mond',id:c[Math.floor(Math.random()*c.length)].id,boc:1,mf:S.mf,mq:S.mq,ml:S.ml};render();}};}
+  $('madd').onclick=()=>{S={v:'monf',mf:S.mf,mq:S.mq};render();};
+  if($('mrand'))$('mrand').onclick=()=>{const c=monL().filter(y=>!y.da);if(c.length){S={v:'mond',id:c[Math.floor(Math.random()*c.length)].id,boc:1,mf:S.mf,mq:S.mq};render();}};}
 function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.mf,mq:S.mq,ml:S.ml};render();return;}
   const a=monImg(y.anh),u=monUrl(y.link),nl=String(y.nl||'').split('\n').map(s=>s.trim()).filter(Boolean),bk={mf:S.mf,mq:S.mq,ml:S.ml};
   $('app').innerHTML=`<div class="sheet"><div class="wrap">
@@ -12151,29 +12153,26 @@ function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.m
   $('mth').onclick=()=>{y.thich=!y.thich;monPut(y);S={v:'mond',id:y.id,...bk};render();};
   $('mxo').onclick=()=>{const old=JSON.parse(JSON.stringify(y));monPut({id:y.id,del:1});S={v:'mon',...bk};render();
     toast('đã xoá '+esc(old.ten||'món'),()=>{monPut(old);S={v:'mon',...bk};render();});};}
-function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq:S.mq,ml:S.ml};
-  if(S.anh===undefined)S.anh=y?monImg(y.anh):'';if(S.ng===undefined)S.ng=y?y.nguon||'':'';if(S.lo===undefined)S.lo=y?monLo(y):[];
+/* 07/12 Mau: form gọn — tên · loại · nguyên liệu · cách nấu · ảnh · link. Bỏ "thấy ở đâu" (tự đoán từ link) và ghi chú; nút Lưu luôn ở đáy */
+const monNguon=l=>/tiktok/i.test(l)?'TikTok':/youtu/i.test(l)?'YouTube':/facebook|fb\.(com|watch)/i.test(l)?'Facebook':/instagram/i.test(l)?'Instagram':'';
+function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq:S.mq};
+  if(S.anh===undefined)S.anh=y?monImg(y.anh):'';if(S.lo===undefined)S.lo=y?monLo(y):[];
   const v=k=>esc(S.fv&&S.fv[k]!=null?S.fv[k]:y?y[k]||'':'');
-  $('app').innerHTML=`<div class="sheet"><div class="wrap">
-    <div class="bar1"><button class="back bk2" id="bk">‹ Huỷ</button><b>${y?'Sửa món':'Ghi món mới'}</b><span style="width:64px"></span></div>
-    <label class="fl">Tên món<input id="m_t" value="${v('ten')}" placeholder="vd: Gà rang muối"></label>
-    <div class="fl">Loại món — chọn được nhiều<div class="msrc">${MON_LOAI.concat(S.lo.filter(n=>!MON_LOAI.includes(n))).map(n=>`<button type="button" class="fc${S.lo.includes(n)?' on':''}" data-lo="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
-    <div class="fl">Thấy ở đâu<div class="msrc">${MON_SRC.map(n=>`<button type="button" class="fc${S.ng===n?' on':''}" data-ng="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
-    <label class="fl">Link video — không bắt buộc<input id="m_l" type="url" inputmode="url" value="${v('link')}" placeholder="dán link TikTok, YouTube…"></label>
-    <label class="fl">Nguyên liệu — mỗi dòng một thứ<textarea class="mta" id="m_n" placeholder="Gà 1 con&#10;Muối hột&#10;Lá chanh">${v('nl')}</textarea></label>
-    <label class="fl">Cách nấu sơ sơ<textarea class="mta" id="m_c" placeholder="Ướp gà 30 phút, chiên vàng, rang với muối…">${v('cach')}</textarea></label>
-    <label class="fl">Ghi chú — ai thích, nấu dịp nào…<input id="m_g" value="${v('gc')}"></label>
-    <div class="fl">Ảnh — chụp màn hình món, không bắt buộc</div>
+  $('app').innerHTML=`<div class="sheet"><div class="wrap" style="padding-bottom:120px">
+    <div class="bar1"><button class="back bk2" id="bk">‹ Huỷ</button><b>${y?'Sửa món':'Món mới'}</b><span style="width:64px"></span></div>
+    <input class="msq mten" id="m_t" value="${v('ten')}" placeholder="Tên món" aria-label="Tên món">
+    <div class="msrc" style="margin-top:12px">${MON_LOAI.concat(S.lo.filter(n=>!MON_LOAI.includes(n))).map(n=>`<button type="button" class="fc${S.lo.includes(n)?' on':''}" data-lo="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <textarea class="msq mta" id="m_n" placeholder="Nguyên liệu (mỗi dòng một thứ)" aria-label="Nguyên liệu" style="margin-top:12px">${v('nl')}</textarea>
+    <textarea class="msq mta" id="m_c" placeholder="Cách nấu sơ sơ" aria-label="Cách nấu" style="margin-top:10px">${v('cach')}</textarea>
     ${S.anh?`<img class="mph" src="${S.anh}" alt="">`:''}
-    <div class="mbt"><button class="cta ghost" id="m_p">${S.anh?'Đổi ảnh':'＋ Thêm ảnh'}</button>${S.anh?'<button class="cta ghost" id="m_x">Bỏ ảnh</button>':''}</div>
+    <div class="mbt"${S.anh?'':' style="grid-template-columns:1fr"'}><button class="cta ghost" id="m_p">📷 ${S.anh?'Đổi ảnh':'Thêm ảnh'}</button>${S.anh?'<button class="cta ghost" id="m_x">Bỏ ảnh</button>':''}</div>
+    <input class="msq" id="m_l" type="url" inputmode="url" value="${v('link')}" placeholder="Link video (nếu có)" aria-label="Link video" style="margin-top:10px">
     <input type="file" id="m_f" accept="image/*" hidden>
-    <button class="cta" id="m_ok">Lưu món</button>
-  </div></div>`;
-  const keep=()=>{S.fv={ten:$('m_t').value,link:$('m_l').value,nl:$('m_n').value,cach:$('m_c').value,gc:$('m_g').value};};
-  const out=()=>{delete S.anh;delete S.ng;delete S.fv;delete S.lo;};
-  document.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const n=b.dataset.lo;S.lo=S.lo.includes(n)?S.lo.filter(x=>x!==n):S.lo.concat(n);b.classList.toggle('on',S.lo.includes(n));});
+  </div><div class="bar"><button class="cta" id="m_ok">Lưu món</button></div></div>`;
+  const keep=()=>{S.fv={ten:$('m_t').value,link:$('m_l').value,nl:$('m_n').value,cach:$('m_c').value};};
+  const out=()=>{delete S.anh;delete S.fv;delete S.lo;};
   $('bk').onclick=()=>{out();S=y?{v:'mond',id:y.id,...bk}:{v:'mon',...bk};render();};
-  document.querySelectorAll('[data-ng]').forEach(b=>b.onclick=()=>{S.ng=S.ng===b.dataset.ng?'':b.dataset.ng;document.querySelectorAll('[data-ng]').forEach(x=>x.classList.toggle('on',x.dataset.ng===S.ng));});
+  document.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const n=b.dataset.lo;S.lo=S.lo.includes(n)?S.lo.filter(x=>x!==n):S.lo.concat(n);b.classList.toggle('on',S.lo.includes(n));});
   $('m_p').onclick=()=>$('m_f').click();
   if($('m_x'))$('m_x').onclick=()=>{keep();S.anh='';render();};
   $('m_f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;keep();const img=new Image(),url=URL.createObjectURL(fl);
@@ -12181,11 +12180,12 @@ function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq
       cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);S.anh=cv.toDataURL('image/jpeg',.6);render();};
     img.onerror=()=>{URL.revokeObjectURL(url);toast('không đọc được ảnh này');};img.src=url;};
   if(!y)setTimeout(()=>{const t=$('m_t');if(t&&!t.value)t.focus();},250);
-  $('m_ok').onclick=()=>{const ten=$('m_t').value.trim();if(!ten){toast('cần tên món');$('m_t').focus();return;}
+  $('m_ok').onclick=()=>{const ten=$('m_t').value.trim();if(!ten){toast('ghi tên món đã nhé');$('m_t').focus();return;}
+    const link=$('m_l').value.trim();
     const z=Object.assign(y?JSON.parse(JSON.stringify(y)):{id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tao:Date.now(),da:false,thich:false},
-      {ten,loai:S.lo.slice(),nguon:S.ng||'',link:$('m_l').value.trim(),nl:$('m_n').value.trim(),cach:$('m_c').value.trim(),gc:$('m_g').value.trim(),anh:S.anh||''});
+      {ten,loai:S.lo.slice(),link,nl:$('m_n').value.trim(),cach:$('m_c').value.trim(),anh:S.anh||''});
+    if(monNguon(link))z.nguon=monNguon(link);
     out();monPut(z);S={v:'mond',id:z.id,...bk};render();toast(y?'đã lưu':'đã ghi '+esc(ten));};}
-
 function render(){if(S.v!=='scan')stopCam();
   if(S.v==='scan')scan();else if(S.v==='amt')amtView();else if(S.v==='exp')expView();else if(S.v==='tk')tkView();else if(S.v==='cho')choView();else if(S.v==='ed')edView();else if(S.v==='sync')syncView();else if(S.v==='cai')caiView();else if(S.v==='vi')viView();else if(S.v==='mvf')mvfView();else if(S.v==='rec')recView();else if(S.v==='find')findView();else if(S.v==='ts')tsView();else if(S.v==='tsk')tsLockView();else if(S.v==='asf')asfView();else if(S.v==='bud')budView();else if(S.v==='jarf')jarfView();else if(S.v==='chia')chiaView();else if(S.v==='jard')jardView();else if(S.v==='spl')splView();else if(S.v==='spe')speView();else if(S.v==='no')noView();else if(S.v==='nod')nodView();else if(S.v==='nof')nofView();else if(S.v==='mon')monView();else if(S.v==='mond')mondView();else if(S.v==='monf')monfView();else home();}
 /* ĐƯỜNG TẮT: mở link có #quet → vào thẳng camera; #tay → vào thẳng ghi tay.
