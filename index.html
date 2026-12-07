@@ -426,7 +426,7 @@ html.vo .tbq{box-shadow:0 8px 22px rgba(230,73,128,.35),0 0 0 5px var(--bg)}html
 html.vo .tabs{background:rgba(255,247,250,.88);grid-template-columns:repeat(6,1fr)}
 /* sổ món (07/12) */
 .mth{width:46px;height:46px;border-radius:12px;overflow:hidden;font-weight:700;color:var(--accent);background:rgba(230,73,128,.10)}.mth img{width:100%;height:100%;object-fit:cover}
-.mrow{grid-template-columns:46px 1fr auto}.mst{color:#E8A317;font-size:1.1rem}
+.mrow{grid-template-columns:46px 1fr auto}.mlink{background:none;color:var(--ink3);font-weight:600;font-size:.85rem;padding:10px 4px;min-height:44px}.mst{color:#E8A317;font-size:1.1rem}
 .msq{display:block;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 12px;font:500 16px -apple-system,system-ui,sans-serif}
 .mch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
 .mch1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.mch1::-webkit-scrollbar{display:none}.mch1 .fc{padding:9px 14px;font-size:.84rem}
@@ -12101,6 +12101,13 @@ function monOk(y){return !!y&&typeof y==='object'&&typeof y.id==='string'&&/^[A-
 const MON_SRC=['TV','TikTok','Facebook','YouTube','Người quen','Khác'];
 const MON_LOAI=['Canh','Xào','Kho','Chiên','Bún','Món My','Ăn vặt'];   /* 07/12 Mau: phân loại món */
 const monLo=y=>Array.isArray(y.loai)?y.loai.filter(s=>typeof s==='string'):[];
+/* 07/12: món không ảnh → hình + màu theo loại đầu tiên, để danh sách khỏi toàn chữ cái giống nhau */
+const MON_HINH={'Canh':['🍲','#2563EB'],'Xào':['🥘','#C2410C'],'Kho':['🍖','#A16207'],'Chiên':['🍤','#D97706'],'Bún':['🍜','#0F8A5F'],'Món My':['🧸','#E64980'],'Ăn vặt':['🍡','#7C3AED']};
+const monHinh=y=>{const k=monLo(y).find(n=>MON_HINH[n]);return k?MON_HINH[k]:['🍽️','#8B919A'];};
+/* tích nguyên liệu khi đi chợ: nhớ trên máy này (không đồng bộ), để thoát ra vào lại vẫn còn */
+const MON_CHO=(VO?'vo_':'')+'quetchi_mon_cho';
+const monCho=()=>{try{const v=JSON.parse(localStorage.getItem(MON_CHO)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}};
+const monChoSet=(id,arr)=>{try{const v=monCho();if(arr.length)v[id]=arr;else delete v[id];localStorage.setItem(MON_CHO,JSON.stringify(v));}catch(e){}};
 const monL=()=>(D.mon||[]).filter(y=>monOk(y)&&!y.del);
 const monImg=v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';
 const monUrl=v=>typeof v==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(v)?v:'';
@@ -12113,7 +12120,7 @@ function monList(){const f=S.mf||'all',q=monQn(S.mq||''),el=$('mlist');if(!el)re
     .sort((a,b)=>(b.tao||0)-(a.tao||0));
   el.innerHTML=!L.length?'<div class="empty">Chưa có món nào.<br>Thấy món ngon thì bấm <b>＋ Ghi món</b> nhé.</div>'
     :!R.length?'<div class="empty">Không thấy món nào.</div>'
-    :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow" data-mon="${esc(y.id)}"><div class="ic mth">${a?`<img src="${a}" alt="">`:esc((y.ten||'?').trim().charAt(0).toUpperCase())}</div>
+    :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow" data-mon="${esc(y.id)}">${a?`<div class="ic mth"><img src="${a}" alt=""></div>`:(()=>{const[e,c]=monHinh(y);return `<div class="ic mth" style="background:${c}1F;font-size:1.45rem" aria-hidden="true">${e}</div>`;})()}
       <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[monLo(y).map(esc).join(', '),y.da?'<span style="color:var(--accent)">✓ đã nấu</span>':''].filter(Boolean).join(' · ')}</div></div>
       <div class="r">${y.thich?'<span class="mst" aria-label="ưng">★</span>':''}</div></button>`;}).join('');
   el.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{S={v:'mond',id:b.dataset.mon,mf:S.mf,mq:S.mq};render();});}
@@ -12122,7 +12129,7 @@ function monView(){const L=monL(),chua=L.filter(y=>!y.da).length;let f=S.mf||'al
   if(f.startsWith('lo:')&&!lo.includes(f.slice(3)))f=S.mf='all';
   const chip=(v,l)=>`<button class="fc${f===v?' on':''}" data-mf="${esc(v)}">${l}</button>`;
   $('app').innerHTML=`<div class="wrap">
-    <div class="top"><b>Sổ món của Xuỳ</b>${chua>=2?'<button class="chipb" id="mrand">🎲 Nấu gì đây?</button>':''}</div>
+    <div class="top"><b>Sổ món của Xuỳ</b>${chua>=2?'<button class="chipb" id="mrand"><span style="margin-right:5px">🎲</span>Nấu gì đây?</button>':''}</div>
     ${L.length>3?`<input class="msq" id="mq" type="search" placeholder="Tìm món…" aria-label="Tìm món" value="${esc(S.mq||'')}">`:''}
     ${L.length?`<div class="mch mch1">${chip('all','Tất cả')}${chip('chua','Chưa nấu')}${chip('thich','★ Ưng')}${lo.map(n=>chip('lo:'+n,esc(n))).join('')}</div>`:''}
     <div id="mlist"></div><div style="height:70px"></div>
@@ -12141,14 +12148,16 @@ function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.m
     <div class="note" style="text-align:left;margin:0">${monLo(y).length?'<b>'+monLo(y).map(esc).join(', ')+'</b> · ':''}${y.nguon?'Xem trên <b>'+esc(y.nguon)+'</b> · ':''}ghi ${monD(y.tao)}${y.da?' · <span style="color:var(--accent)">đã nấu '+monD(y.daNgay)+'</span>':''}</div>
     ${a?`<img class="mph" src="${a}" alt="">`:''}
     ${u?`<a href="${esc(u)}" target="_blank" rel="noopener" class="chipb" style="display:inline-block;margin-top:10px;text-decoration:none">▶ Mở lại video</a>`:''}
-    ${nl.length?`<div class="msec">Nguyên liệu · tích khi đi chợ</div><ul class="mnl">${nl.map(s=>`<li><label><input type="checkbox"><span>${esc(s)}</span></label></li>`).join('')}</ul>`:''}
+    ${nl.length?`<div class="msec">Nguyên liệu · tích khi đi chợ</div><ul class="mnl">${nl.map((s,i)=>`<li><label><input type="checkbox" data-nl="${i}"${(monCho()[y.id]||[]).includes(i)?' checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul><button class="mlink" id="mclr"${(monCho()[y.id]||[]).length?'':' hidden'}>Bỏ tích hết</button>`:''}
     ${y.cach?`<div class="msec">Cách nấu</div><p class="mtx">${esc(y.cach)}</p>`:''}
     ${y.gc?`<div class="msec">Ghi chú</div><p class="mtx">${esc(y.gc)}</p>`:''}
     <div class="mbt"><button class="cta" id="mda">${y.da?'Bỏ “đã nấu”':'✓ Nấu rồi'}</button><button class="cta ghost" id="mth">${y.thich?'★ Ưng':'☆ Ưng'}</button></div>
-    <button class="cta ghost" id="mxo" style="color:var(--bad,#C2410C)">Xoá món</button>
+    <button class="mlink" id="mxo" style="display:block;margin:28px auto 0;color:var(--bad,#C2410C)">Xoá món này</button>
   </div></div>`;
   $('bk').onclick=()=>{S={v:'mon',...bk};render();};
   $('med').onclick=()=>{S={v:'monf',id:y.id,...bk};render();};
+  document.querySelectorAll('[data-nl]').forEach(b=>b.onchange=()=>{monChoSet(y.id,[...document.querySelectorAll('[data-nl]:checked')].map(x=>+x.dataset.nl));if($('mclr'))$('mclr').hidden=!document.querySelector('[data-nl]:checked');});
+  if($('mclr'))$('mclr').onclick=()=>{monChoSet(y.id,[]);document.querySelectorAll('[data-nl]').forEach(x=>x.checked=false);$('mclr').hidden=true;};
   $('mda').onclick=()=>{y.da=!y.da;y.daNgay=y.da?Date.now():0;monPut(y);S={v:'mond',id:y.id,...bk};render();toast(y.da?'Ngon không? Bấm ☆ Ưng nếu muốn nấu lại':'đã bỏ đánh dấu');};
   $('mth').onclick=()=>{y.thich=!y.thich;monPut(y);S={v:'mond',id:y.id,...bk};render();};
   $('mxo').onclick=()=>{const old=JSON.parse(JSON.stringify(y));monPut({id:y.id,del:1});S={v:'mon',...bk};render();
@@ -12185,7 +12194,7 @@ function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq
     const z=Object.assign(y?JSON.parse(JSON.stringify(y)):{id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tao:Date.now(),da:false,thich:false},
       {ten,loai:S.lo.slice(),link,nl:$('m_n').value.trim(),cach:$('m_c').value.trim(),anh:S.anh||''});
     if(monNguon(link))z.nguon=monNguon(link);
-    out();monPut(z);S={v:'mond',id:z.id,...bk};render();toast(y?'đã lưu':'đã ghi '+esc(ten));};}
+    if(y&&(y.nl||'')!==z.nl)monChoSet(z.id,[]);out();monPut(z);S={v:'mond',id:z.id,...bk};render();toast(y?'đã lưu':'đã ghi '+esc(ten));};}
 function render(){if(S.v!=='scan')stopCam();
   if(S.v==='scan')scan();else if(S.v==='amt')amtView();else if(S.v==='exp')expView();else if(S.v==='tk')tkView();else if(S.v==='cho')choView();else if(S.v==='ed')edView();else if(S.v==='sync')syncView();else if(S.v==='cai')caiView();else if(S.v==='vi')viView();else if(S.v==='mvf')mvfView();else if(S.v==='rec')recView();else if(S.v==='find')findView();else if(S.v==='ts')tsView();else if(S.v==='tsk')tsLockView();else if(S.v==='asf')asfView();else if(S.v==='bud')budView();else if(S.v==='jarf')jarfView();else if(S.v==='chia')chiaView();else if(S.v==='jard')jardView();else if(S.v==='spl')splView();else if(S.v==='spe')speView();else if(S.v==='no')noView();else if(S.v==='nod')nodView();else if(S.v==='nof')nofView();else if(S.v==='mon')monView();else if(S.v==='mond')mondView();else if(S.v==='monf')monfView();else home();}
 /* ĐƯỜNG TẮT: mở link có #quet → vào thẳng camera; #tay → vào thẳng ghi tay.
