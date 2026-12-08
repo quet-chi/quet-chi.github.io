@@ -486,6 +486,9 @@ html.vo .cgb{border:0;border-radius:14px;box-shadow:0 1px 2px rgba(166,30,77,.06
 .nqc{font:700 .76rem -apple-system,system-ui,sans-serif;padding:5px 10px;border-radius:99px;background:var(--panel2);color:var(--ink2);white-space:nowrap}.nqc.on{background:var(--accent);color:#fff}
 .nqk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.nqk button{background:var(--panel);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:8px 13px;font-size:.84rem;font-weight:600}.nqk button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 html.vo .nqt{border-color:transparent;box-shadow:0 1px 2px rgba(166,30,77,.05),0 6px 18px rgba(166,30,77,.05)}
+/* GOM GỌN (08/12): hàng nút ở màn Sổ nằm trên MỘT dòng, nhiều thì vuốt ngang */
+.hm2 .chips2{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hm2 .chips2::-webkit-scrollbar{display:none}.hm2 .chips2 .chipb{flex:none;white-space:nowrap}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
 <script>/* jsQR 1.4.0 — Apache-2.0 — nhúng thẳng để chạy được cả khi mất mạng */
@@ -10783,7 +10786,8 @@ function home(){
       return `<div class="askn"><div class="tiny">Khoản <b>${short(a.amt)}</b> vừa rồi chuyển cho ai? <span class="dim">MB vừa hiện tên — gõ một lần, lần sau tự điền</span></div>
         <div class="askr"><input id="askN" placeholder="Tên người nhận / quán" enterkeyhint="done"><button id="askOk">Lưu</button><button id="askX" aria-label="bỏ qua">×</button></div></div>`;})()}
     ${(()=>{const ns=noSum(),SPL=splOpen(),spc=SPL.length?`<button class="chipb spc" id="splb">💳 Trả sau: nợ <b>${short(SPL.reduce((a,x)=>a+noLeft(x),0))}</b></button>`:'',nob=VO&&!ns.nThu&&!ns.nTra?'':`<button class="chipb" id="nob">🤝 ${ns.thu||ns.tra?`Sổ nợ${ns.thu?' · cần thu <b>'+short(ns.thu)+'</b>':''}${ns.tra?' · cần trả <b>'+short(ns.tra)+'</b>':''}`:'Sổ nợ'}</button>`;
-      return spc||nob||s.cho||syncPill?`<div class="chips2">${spc}${nob}${s.cho?`<button class="chipb" id="cho">👥 Chờ trả lại <b>${short(s.cho)}</b></button>`:''}${syncPill}</div>`:'';})()}
+      const bdc=VO&&!budOf(T.slice(0,7))?'<button class="chipb" id="budset">◎ Đặt tiền tháng</button>':'';
+      return bdc||spc||nob||s.cho||syncPill?`<div class="chips2">${bdc}${spc}${nob}${s.cho?`<button class="chipb" id="cho">👥 Chờ trả lại <b>${short(s.cho)}</b></button>`:''}${syncPill}</div>`:'';})()}
     ${nqHome()}
     ${(()=>{const nd=noDue();return nd.length?`<div class="due"><div class="dueh">🤝 Nhắc nợ</div>${nd.map(x=>`<div class="duer"><span>${x.k==='thu'?'🤝':'↩'}</span><button class="n nolk" data-nol="${x.id}">${esc(x.name)}<small>${x.k==='thu'?'nợ mình':'mình nợ'} · ${noWhy(x)}</small></button><b>${short(noLeft(x))}</b><button data-nm="${x.id}">${x.k==='thu'?'Nhắc':'Xem'}</button><button class="sk" data-ns="${x.id}">Để sau</button></div>`).join('')}</div>`:'';})()}
     ${(()=>{const due=recDue();return due.length?`<div class="due"><div class="dueh">⏰ Đến hạn</div>${due.map(r=>`<div class="duer"><span>${cat(r.cat)[2]}</span><span class="n">${esc(D.hide&&(r.cat==='giadinh'||r.cat==='bieu')?SH[r.cat]:r.name)}<small>ngày ${r.day} · ${wName(r.via||'mb')}</small></span><b>${short(r.amt)}</b><button data-rw="${r.id}">Ghi</button><button class="sk" data-rs="${r.id}">Bỏ</button></div>`).join('')}</div>`:'';})()}
@@ -10904,7 +10908,7 @@ function jarHint(sel,amt,ownId){const h=$('jarh');if(!h)return;
   const own=ownId?D.tx.find(t=>t.id===ownId):null,base=own&&(own.jar||jarAuto(own.cat))===sel?mineOf(own):0,l=js.amt-js.sp+base-amt;
   h.innerHTML=!js.amt&&!js.auto?`Lọ <b>${esc(js.n)}</b> chưa nạp tiền — vào Chia tiền để nạp`:l<0?`<span style="color:var(--bad)">Lọ <b>${esc(js.n)}</b> sẽ lố ${short(-l)}</span>`:`Lọ <b>${esc(js.n)}</b> còn ${short(l)} sau khoản này`;}
 function budCard(s){const m=today().slice(0,7),A=budOf(m);
-  if(!A)return VO?`<button class="bud set" id="budset"><span class="bud-ic">${ICO.wallet}</span><span><b>Đặt tiền tháng này</b><small>gõ số tiền đang có để xài trong tháng, chia lọ nếu muốn — app báo còn bao nhiêu, có lố không</small></span><em>›</em></button>`:'';
+  if(!A)return'';   /* 08/12 gom gọn: chưa đặt tiền tháng thì chỉ còn một nút nhỏ "Đặt tiền tháng" trong hàng nút ở màn Sổ */
   const sp=monthSp(m),left=A-sp,now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),dn=now.getDate(),dl=dim-dn+1;
   const pct=Math.min(100,sp/A*100),plan=A*dn/dim,st=left<0?'b':'g';   /* 09/10: bỏ cảnh báo nhịp — khoản lớn đầu tháng (đưa vợ, học phí) làm nó báo nhầm */
   const msg=left<0?`Đã <b>lố ${short(-left)}</b> so với tiền tháng này`
