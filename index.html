@@ -478,6 +478,14 @@ html.vo .pad button:active{background:var(--panel2)}
 html.vo .am .pad button{font-size:1.55rem}
 html.vo .cgb{border:0;border-radius:14px;box-shadow:0 1px 2px rgba(166,30,77,.06)}
 @media (min-height:740px){html.vo .am .pad button{height:56px}html.vo .cg{grid-template-columns:repeat(4,1fr);gap:8px}html.vo .cgb{padding:10px 2px 9px;font-size:.76rem}html.vo .cgb i{font-size:1.5rem}}
+/* NGÀY QUAN TRỌNG (08/12) */
+.bar1+.nqt,.bar1+.empty{margin-top:12px}.nqt{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 14px;width:100%;display:block;text-align:left;color:var(--ink)}
+.nqr{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:9px 0}.nqr+.nqr{border-top:1px solid var(--line)}
+.nqr i{font-style:normal;width:36px;height:36px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:1.15rem}
+.nqr b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nqr small{display:block;font-size:.72rem;color:var(--ink3);margin-top:1px}
+.nqc{font:700 .76rem -apple-system,system-ui,sans-serif;padding:5px 10px;border-radius:99px;background:var(--panel2);color:var(--ink2);white-space:nowrap}.nqc.on{background:var(--accent);color:#fff}
+.nqk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.nqk button{background:var(--panel);border:1px solid var(--line);color:var(--ink2);border-radius:99px;padding:8px 13px;font-size:.84rem;font-weight:600}.nqk button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html.vo .nqt{border-color:transparent;box-shadow:0 1px 2px rgba(166,30,77,.05),0 6px 18px rgba(166,30,77,.05)}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
 <script>/* jsQR 1.4.0 — Apache-2.0 — nhúng thẳng để chạy được cả khi mất mạng */
@@ -10776,6 +10784,7 @@ function home(){
         <div class="askr"><input id="askN" placeholder="Tên người nhận / quán" enterkeyhint="done"><button id="askOk">Lưu</button><button id="askX" aria-label="bỏ qua">×</button></div></div>`;})()}
     ${(()=>{const ns=noSum(),SPL=splOpen(),spc=SPL.length?`<button class="chipb spc" id="splb">💳 Trả sau: nợ <b>${short(SPL.reduce((a,x)=>a+noLeft(x),0))}</b></button>`:'',nob=VO&&!ns.nThu&&!ns.nTra?'':`<button class="chipb" id="nob">🤝 ${ns.thu||ns.tra?`Sổ nợ${ns.thu?' · cần thu <b>'+short(ns.thu)+'</b>':''}${ns.tra?' · cần trả <b>'+short(ns.tra)+'</b>':''}`:'Sổ nợ'}</button>`;
       return spc||nob||s.cho||syncPill?`<div class="chips2">${spc}${nob}${s.cho?`<button class="chipb" id="cho">👥 Chờ trả lại <b>${short(s.cho)}</b></button>`:''}${syncPill}</div>`:'';})()}
+    ${nqHome()}
     ${(()=>{const nd=noDue();return nd.length?`<div class="due"><div class="dueh">🤝 Nhắc nợ</div>${nd.map(x=>`<div class="duer"><span>${x.k==='thu'?'🤝':'↩'}</span><button class="n nolk" data-nol="${x.id}">${esc(x.name)}<small>${x.k==='thu'?'nợ mình':'mình nợ'} · ${noWhy(x)}</small></button><b>${short(noLeft(x))}</b><button data-nm="${x.id}">${x.k==='thu'?'Nhắc':'Xem'}</button><button class="sk" data-ns="${x.id}">Để sau</button></div>`).join('')}</div>`:'';})()}
     ${(()=>{const due=recDue();return due.length?`<div class="due"><div class="dueh">⏰ Đến hạn</div>${due.map(r=>`<div class="duer"><span>${cat(r.cat)[2]}</span><span class="n">${esc(D.hide&&(r.cat==='giadinh'||r.cat==='bieu')?SH[r.cat]:r.name)}<small>ngày ${r.day} · ${wName(r.via||'mb')}</small></span><b>${short(r.amt)}</b><button data-rw="${r.id}">Ghi</button><button class="sk" data-rs="${r.id}">Bỏ</button></div>`).join('')}</div>`:'';})()}
     ${true?'':(()=>{const ws=WALLETS.map(([k,n,ic])=>({k,n,ic,i:wInfo(k)})).filter(w=>w.i);
@@ -10787,6 +10796,7 @@ function home(){
   bindTabs();
   $('eye').onclick=()=>{D.hide=!D.hide;save();render();};
   $('fnd').onclick=()=>{S={v:'find'};render();};
+  if($('nqh'))$('nqh').onclick=()=>{S={v:'ngay',back:'home'};render();};
   /* cách mở phần Đầu tư: giữ ngón ~0,8 giây lên số "Tháng … đã chi" — giống mở Tài sản; giữ lần nữa để giấu lại */
   const hv=!VO&&document.querySelector('.hcard .hcv'),hc=hv&&hv.closest('.hcard');if(hv){let tm=null,fired=false;const go=()=>{clearTimeout(tm);tm=null;};
     hv.addEventListener('pointerdown',()=>{go();fired=false;tm=setTimeout(()=>{tm=null;fired=true;if(!tsOpen()){S={v:'tsk',ret:'home'};render();}else{tsOpenUntil=0;render();toast('đã giấu lại');}},800);});
@@ -11094,6 +11104,8 @@ function caiView(){const c=syncCfg(),n=syncPending(),s=stats();
   const row=(id,ic,t,sub,right)=>`<button class="srow" id="${id}"><span class="sic">${ic}</span><span class="st"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sr">${right||'›'}</span></button>`;
   $('app').innerHTML=`<div class="wrap hm2">
     <div class="topb"><div><div class="hi">${VO?'Của mình':'Quét chi'}</div><b>Cài đặt</b></div></div>
+    <div class="sgrp"><div class="sgl">${VO?'Nhà mình':'Gia đình'}</div>
+      ${(()=>{const L=nqList();return row('s_ngay','🎂','Ngày quan trọng',L.length?esc(L[0].x.n)+' · '+nqCon(L[0].con).toLowerCase():'sinh nhật, ngày cưới, ngày mua nhà…');})()}</div>
     <div class="sgrp"><div class="sgl">Dữ liệu</div>
       ${row('s_sync','☁',VO?'Sao lưu':'Đồng bộ sang Mac',c?(syncErr?'⚠ chưa gửi được — '+esc(syncErr):n?'đang chờ gửi '+n+' khoản':'đã đồng bộ hết'):(VO?'chưa kết nối — mở lại đúng đường link':'chưa bật — bật để sổ trên Mac tự nhận'),c?(syncErr||n?'<span class="bd">!</span>':'✓'):'Bật ›')}
       ${true?'':row('s_vi','💼','Ví & số dư',WALLETS.filter(([k])=>wInfo(k)).length?WALLETS.filter(([k])=>wInfo(k)).map(([k,n])=>n).join(' · '):'chưa đặt — để biết còn bao nhiêu trong từng ví')}
@@ -11111,7 +11123,7 @@ function caiView(){const c=syncCfg(),n=syncPending(),s=stats();
   </div>${tabbar('cai')}`;
   bindTabs();
   $('s_sync').onclick=()=>{S={v:'sync'};render();};
-  if($('s_vi'))$('s_vi').onclick=()=>{S={v:'vi'};render();};if($('s_no'))$('s_no').onclick=()=>{S={v:'no',back:'cai'};render();};$('s_bud').onclick=()=>{S={v:'bud'};render();};$('s_rec').onclick=()=>{S={v:'rec'};render();};
+  if($('s_vi'))$('s_vi').onclick=()=>{S={v:'vi'};render();};if($('s_no'))$('s_no').onclick=()=>{S={v:'no',back:'cai'};render();};$('s_bud').onclick=()=>{S={v:'bud'};render();};$('s_rec').onclick=()=>{S={v:'rec'};render();};$('s_ngay').onclick=()=>{S={v:'ngay'};render();};
   if($('s_cp'))$('s_cp').onclick=()=>{if(s.moi||D.tx.length)quickCopy();else toast('chưa có khoản nào');};
   if($('s_cho'))$('s_cho').onclick=()=>{S={v:'cho'};render();};
   $('s_hide').onclick=()=>{D.hide=!D.hide;save();render();};
@@ -11508,6 +11520,8 @@ async function syncPull(c,sent,nsent,ast){nsent=nsent||{};ast=ast||{};
       const y=q&&q.as;if(!y||typeof y!=='object')continue;if(!D.as||(y.u||0)>(D.as.u||0)){D.as=y;noChg++;}if(hashOf(D.as)===hashOf(y))ast.h=hashOf(y);continue;}
     if(/\/z-bud$/.test(doc.name)){let q;try{q=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}   /* tiền tháng */
       const y=q&&q.bud;if(!y||typeof y!=='object')continue;if(!D.bud||(y.u||0)>(D.bud.u||0)){D.bud=y;noChg++;}if(hashOf(D.bud)===hashOf(y))ast.b=hashOf(y);continue;}
+    if(/\/z-ngay$/.test(doc.name)){let q;try{q=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}   /* ngày quan trọng */
+      const y=q&&q.ngay;if(!y||typeof y!=='object'||!Array.isArray(y.L))continue;if(!D.ngay||(y.u||0)>(D.ngay.u||0)){D.ngay=y;noChg++;}if(hashOf(D.ngay)===hashOf(y))ast.n=hashOf(y);continue;}
     if(/\/z-mon-[^/]+$/.test(doc.name)){let q;try{q=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}   /* sổ món (07/12): gộp theo u */
       const y=q&&q.mon;if(!monOk(y))continue;const ms=ast.m||(ast.m={});D.mon=D.mon||[];const i=D.mon.findIndex(x=>x.id===y.id);
       if(i<0){D.mon.push(y);noChg++;}else if((y.u||0)>(D.mon[i].u||0)){D.mon[i]=y;noChg++;}
@@ -11534,6 +11548,7 @@ async function syncNow(){const c=syncCfg();if(!c||syncBusy||FB_PID.startsWith('_
     {const A=JSON.parse(localStorage.getItem(LK)||'{}').as;if(A&&typeof A==='object'){const h=hashOf(A);if(ast.h!==h){await fbPut(c,'z-as',{as:A});ast.h=h;}}}
     for(const y of (JSON.parse(localStorage.getItem(LK)||'{}').mon||[])){if(!monOk(y))continue;const h=hashOf(y);if(ast.m[y.id]===h)continue;await fbPut(c,'z-mon-'+y.id,{mon:y});ast.m[y.id]=h;}
     {const B=JSON.parse(localStorage.getItem(LK)||'{}').bud;if(B&&typeof B==='object'){const h=hashOf(B);if(ast.b!==h){await fbPut(c,'z-bud',{bud:B});ast.b=h;}}}
+    {const N=JSON.parse(localStorage.getItem(LK)||'{}').ngay;if(N&&typeof N==='object'&&Array.isArray(N.L)){const h=hashOf(N);if(ast.n!==h){await fbPut(c,'z-ngay',{ngay:N});ast.n=h;}}}
     syncErr='';}
   catch(e){syncErr=navigator.onLine===false?'mất mạng':String(e.message||e);}
   const c2=syncCfg();if(c2&&c2.vid===c.vid){c2.sent=sent;c2.nsent=nsent;c2.asent=ast.h;c2.bsent=ast.b;c2.msent=ast.m;if(!syncErr)c2.last=Date.now();syncSet(c2);}
@@ -11632,6 +11647,38 @@ function mvfView(){const kind=S.kind,T={dc:'Cập nhật số dư',thu:'Tiền v
     if(kind==='thu'){const w=$('f_w').value;mvAdd({kind:'thu',w,amt:a,note:$('f_note').value.trim()});toast('đã ghi tiền vào '+wName(w));S={v:'vi',w};render();return;}
     const f=$('f_from').value,t=$('f_to').value;if(f===t){toast('hai ví giống nhau');return;}
     mvAdd({kind:'chuyen',from:f,to:t,amt:a});toast('đã chuyển '+short(a)+' '+wName(f)+' → '+wName(t));S={v:'vi',w:f};render();};}
+
+/* ══ NGÀY QUAN TRỌNG (08/12) — sinh nhật, ngày cưới, ngày mua nhà… lặp mỗi năm theo DƯƠNG LỊCH.
+   D.ngay={u, L:[{id,n,ic,d:'YYYY-MM-DD'}]} — đồng bộ nguyên khối qua doc "z-ngay" (bản nào sửa sau thì thắng). Còn ≤30 ngày thì hiện thẻ ở màn Sổ (1 dòng: ngày gần nhất). ══ */
+const NQK=[['🎂','Sinh nhật'],['💍','Ngày cưới'],['🏡','Mua nhà'],['🕯','Ngày giỗ'],['⭐','Khác']];
+const nqOk=x=>x&&x.id&&typeof x.n==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'');
+function nqList(){const t=new Date();t.setHours(0,0,0,0);
+  return ((D.ngay&&D.ngay.L)||[]).filter(nqOk).map(x=>{const y0=+x.d.slice(0,4),m=+x.d.slice(5,7)-1,d=+x.d.slice(8);
+    let nx=new Date(t.getFullYear(),m,d);if(nx<t)nx=new Date(t.getFullYear()+1,m,d);
+    return{x,con:Math.round((nx-t)/864e5),nam:nx.getFullYear()-y0,dm:pad2(d)+'/'+pad2(m+1)};}).sort((a,b)=>a.con-b.con);}
+const nqCon=c=>c===0?'Hôm nay':c===1?'Ngày mai':'còn '+c+' ngày';
+const nqNam=(o)=>o.nam>0?(o.x.ic==='🎂'?'tròn '+o.nam+' tuổi':o.x.ic==='🕯'?'giỗ năm thứ '+o.nam:'tròn '+o.nam+' năm'):'';
+const nqRow=(o,del)=>`<div class="nqr"><i>${o.x.ic||'⭐'}</i><span style="min-width:0"><b>${esc(o.x.n)}</b><small>${[o.dm,nqNam(o)].filter(Boolean).join(' · ')}</small></span>
+  <span style="display:flex;gap:8px;align-items:center"><span class="nqc${o.con<=7?' on':''}">${nqCon(o.con)}</span>${del?`<button class="x" data-nx="${o.x.id}" style="background:none;color:var(--ink3);font-size:.72rem">xoá</button>`:''}</span></div>`;
+const nqHome=()=>{const L=nqList().filter(o=>o.con<=30);if(!L.length)return'';const o=L[0];   /* gọn: 1 dòng — ngày gần nhất, còn lại đếm số */
+  return `<button class="nqt" id="nqh"><div class="nqr"><i>${o.x.ic||'⭐'}</i><span style="min-width:0"><b>${esc(o.x.n)}</b><small>${[o.dm,nqNam(o),L.length>1?'+'+(L.length-1)+' ngày sắp tới':''].filter(Boolean).join(' · ')}</small></span><span class="nqc${o.con<=7?' on':''}">${nqCon(o.con)}</span></div></button>`;};
+function nqView(){const L=nqList(),k=S.nk==null?0:S.nk;
+  $('app').innerHTML=`<div class="sheet"><div class="wrap">
+    <div class="bar1"><button class="back bk2" id="bk">‹ Xong</button><b>Ngày quan trọng</b><span style="width:64px"></span></div>
+    ${L.length?`<div class="nqt" style="margin-top:0">${L.map(o=>nqRow(o,1)).join('')}</div>`:'<div class="empty">Chưa có ngày nào.</div>'}
+    <div class="lh"><span>Thêm ngày</span></div>
+    <div class="nqk">${NQK.map((q,i)=>`<button data-nk="${i}" class="${i===k?'on':''}">${q[0]} ${q[1]}</button>`).join('')}</div>
+    <label class="fl">Tên<input id="n_n" placeholder="vd: Sinh nhật bố" value="${esc(S.nn||'')}"></label>
+    <label class="fl">Ngày dương lịch, đúng năm<input id="n_d" type="date" max="${today()}" value="${S.nd||''}"></label>
+    <button class="cta" id="n_ok">Thêm</button></div></div>`;
+  $('bk').onclick=()=>{S={v:S.back||'cai'};render();};
+  document.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{S.nn=$('n_n').value;S.nd=$('n_d').value;S.nk=+b.dataset.nk;render();});
+  document.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>{const r=D.ngay.L.find(x=>x.id===b.dataset.nx);D.ngay.L=D.ngay.L.filter(x=>x!==r);D.ngay.u=Date.now();save();render();
+    toast('đã xoá '+esc(r.n),()=>{D.ngay.L.push(r);D.ngay.u=Date.now();save();render();});});
+  $('n_ok').onclick=()=>{const n=$('n_n').value.trim()||(k<4?NQK[k][1]:''),d=$('n_d').value;
+    if(!n){toast('cần tên');return;}if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today()){toast('chọn ngày');return;}
+    D.ngay=D.ngay&&Array.isArray(D.ngay.L)?D.ngay:{L:[]};D.ngay.L.push({id:'n'+Date.now()+Math.random().toString(36).slice(2,6),n,ic:NQK[k][0],d});D.ngay.u=Date.now();
+    save();S={v:'ngay',back:S.back};render();toast('đã thêm '+esc(n));};}
 
 /* ── khoản định kỳ ── */
 function recView(){const L=D.rec||[];
@@ -12219,7 +12266,7 @@ function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq
     if(monNguon(link))z.nguon=monNguon(link);
     if(y&&(y.nl||'')!==z.nl)monChoSet(z.id,[]);out();monPut(z);S={v:'mond',id:z.id,...bk};render();toast(y?'đã lưu':'đã ghi '+esc(ten));};}
 function render(){if(S.v!=='scan')stopCam();
-  if(S.v==='scan')scan();else if(S.v==='amt')amtView();else if(S.v==='exp')expView();else if(S.v==='tk')tkView();else if(S.v==='cho')choView();else if(S.v==='ed')edView();else if(S.v==='sync')syncView();else if(S.v==='cai')caiView();else if(S.v==='vi')viView();else if(S.v==='mvf')mvfView();else if(S.v==='rec')recView();else if(S.v==='find')findView();else if(S.v==='ts')tsView();else if(S.v==='tsk')tsLockView();else if(S.v==='asf')asfView();else if(S.v==='bud')budView();else if(S.v==='jarf')jarfView();else if(S.v==='chia')chiaView();else if(S.v==='jard')jardView();else if(S.v==='spl')splView();else if(S.v==='spe')speView();else if(S.v==='no')noView();else if(S.v==='nod')nodView();else if(S.v==='nof')nofView();else if(S.v==='mon')monView();else if(S.v==='mond')mondView();else if(S.v==='monf')monfView();else home();}
+  if(S.v==='scan')scan();else if(S.v==='amt')amtView();else if(S.v==='exp')expView();else if(S.v==='tk')tkView();else if(S.v==='cho')choView();else if(S.v==='ed')edView();else if(S.v==='sync')syncView();else if(S.v==='cai')caiView();else if(S.v==='vi')viView();else if(S.v==='mvf')mvfView();else if(S.v==='rec')recView();else if(S.v==='ngay')nqView();else if(S.v==='find')findView();else if(S.v==='ts')tsView();else if(S.v==='tsk')tsLockView();else if(S.v==='asf')asfView();else if(S.v==='bud')budView();else if(S.v==='jarf')jarfView();else if(S.v==='chia')chiaView();else if(S.v==='jard')jardView();else if(S.v==='spl')splView();else if(S.v==='spe')speView();else if(S.v==='no')noView();else if(S.v==='nod')nodView();else if(S.v==='nof')nofView();else if(S.v==='mon')monView();else if(S.v==='mond')mondView();else if(S.v==='monf')monfView();else home();}
 /* ĐƯỜNG TẮT: mở link có #quet → vào thẳng camera; #tay → vào thẳng ghi tay.
    Dùng cho Phím tắt iPhone (chạm 2 lần mặt lưng / nút Tác vụ / Trung tâm điều khiển). Xoá hash ngay
    để tải lại trang không bị bật camera lần nữa. */
