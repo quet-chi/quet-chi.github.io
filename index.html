@@ -478,6 +478,41 @@ html.vo .pad button:active{background:var(--panel2)}
 html.vo .am .pad button{font-size:1.55rem}
 html.vo .cgb{border:0;border-radius:14px;box-shadow:0 1px 2px rgba(166,30,77,.06)}
 @media (min-height:740px){html.vo .am .pad button{height:56px}html.vo .cg{grid-template-columns:repeat(4,1fr);gap:8px}html.vo .cgb{padding:10px 2px 9px;font-size:.76rem}html.vo .cgb i{font-size:1.5rem}}
+/* ══ MÀN GẬP — Z Fold 8 (17/12), chỉ bản vợ. Gập: ~526px, rộng mà lùn. Mở: ~980×700 (ngang) / ~700×930 (dọc).
+   Mở ra: thanh tab đứng bên trái (đỡ tốn chiều cao), nội dung hai cột, đường chia trùng nếp gập. ══ */
+html.vo .tb{font-size:.7rem;min-height:48px;justify-content:center}html.vo .fc,html.vo .chipb{min-height:40px}
+html.vo .jsl,html.vo .jarh,html.vo .jch{letter-spacing:0}
+html.vo .mrow{grid-template-columns:56px 1fr auto;gap:14px;padding:9px 6px}html.vo .mrow .ic.mth{width:56px;height:56px;border-radius:14px}
+html.vo .mrow .n{font-size:1.04rem}html.vo .mrow .s{font-size:.82rem}html.vo .mtop b{font-size:1.35rem;letter-spacing:-.01em}
+html.vo .msec{font-size:.84rem}html.vo .mnl label{min-height:48px;font-size:1.04rem}html.vo .mtx{font-size:1.04rem}
+html.vo .mtop{gap:8px}html.vo .mtop>*{white-space:nowrap}html.vo a.chipb{display:inline-flex!important;align-items:center}html.vo .tnm .tup{padding:0!important;border-radius:0;background:none}
+.mbao{display:flex;justify-content:space-between;width:100%;margin:0 0 12px;min-height:44px;align-items:center;text-align:left}
+@media (min-width:521px){html.vo .wrap,html.vo .bar .cta{max-width:600px}}
+@media (min-width:700px){
+  html.vo #app:has(>.tabs){padding-left:88px}
+  html.vo .tabs{right:auto;top:0;width:88px;grid-template-columns:1fr;align-content:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 6px calc(12px + env(safe-area-inset-bottom));border-top:0;border-right:1px solid var(--line)}
+  html.vo .tbq{margin:4px 0;order:-1}html.vo .tb{padding:6px 0;border-radius:14px}html.vo .tb.on{background:rgba(230,73,128,.10)}
+  html.vo .wrap{max-width:640px}html.vo .hm2{padding-bottom:40px}
+  html.vo .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+  html.vo .m2{display:grid;grid-template-columns:minmax(290px,calc(50vw - 88px)) minmax(0,1fr);height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  html.vo .mLw{position:relative;min-height:0;border-right:1px solid var(--line)}html.vo .mL,html.vo .mR{height:100%;overflow-y:auto;overscroll-behavior:contain}
+  html.vo .mL{padding:18px 16px 24px}html.vo .mR{background:#fff;padding:8px 24px 32px}html.vo .mRi{max-width:560px;margin:0 auto}
+  html.vo .m2 .mfab{position:absolute;right:16px;bottom:18px}html.vo .m2 .mrow{border-bottom-color:transparent}html.vo .m2 .mrow{border-radius:14px}html.vo .mrow.sel{background:rgba(230,73,128,.10)}
+  html.vo .mph{max-height:340px}
+  html.vo .mfw{max-width:920px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:24px}
+  html.vo .mfw .bar1{grid-column:1/3}html.vo .mf1{grid-column:1}html.vo .mf3{grid-column:1}html.vo .mf2{grid-column:2;grid-row:2/4}html.vo .mf2 .mta{min-height:190px}html.vo .mf2 .mta:first-child{margin-top:8px!important}
+  html.vo .wrap.am{max-width:920px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(9,auto) 1fr;column-gap:28px;align-content:start}
+  html.vo .wrap.am>*{grid-column:1;min-width:0}html.vo .wrap.am>.bar1{grid-column:1/3}html.vo .wrap.am>.padw{grid-column:2;grid-row:2/12;margin-top:0;align-self:start}
+  html.vo .wrap.am .qp{margin-inline:0;padding-inline:0}html.vo .am .pad button{height:clamp(56px,11.5vh,84px)}
+  html.vo .chia .wrap{max-width:920px}html.vo .jl{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media (min-width:700px) and (max-width:839px){html.vo .mtop b{font-size:1.08rem}html.vo .mtop .chipb{padding:8px 10px}}
+@media (min-width:840px){
+  html.vo #app>.hm2{max-width:980px;padding-inline:24px}
+  html.vo .c2w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}html.vo .c2w:not(:has(>.c2)){display:block;max-width:560px;margin:0 auto}
+  html.vo .c2>.lh:first-child{margin-top:4px}html.vo .c2>.tkc:first-child{margin-top:0}
+  html.vo .cot{columns:2;column-gap:28px}html.vo .cot>.topb,html.vo .cot>.empty,html.vo .cot>.note{column-span:all}html.vo .cot>*{break-inside:avoid}html.vo .cot>.tkc{margin:0 0 14px}html.vo .cot>.hcard{margin-bottom:14px}
+}
 /* NGÀY QUAN TRỌNG (08/12) */
 .bar1+.nqt,.bar1+.empty{margin-top:12px}.nqt{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px 14px;width:100%;display:block;text-align:left;color:var(--ink)}
 .nqr{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:9px 0}.nqr+.nqr{border-top:1px solid var(--line)}
@@ -10639,7 +10674,9 @@ function load(){try{const v=JSON.parse(localStorage.getItem(LK)||'{}');D=Object.
   if(D.bud&&Array.isArray(D.bud.jars))D.bud.jars.forEach(j=>{if(j&&j.ic==='🛵'&&/đầu tư/i.test(j.n||'')){j.ic='📈';D.bud.u=Date.now();}});if(D.no)D.no=D.no.filter(x=>x&&typeof x.id==='string'&&isFinite(x.amt)&&x.amt>0&&typeof x.d==='string');if(D.mv)D.mv=D.mv.filter(m=>m&&m.id&&isFinite(m.amt));}
   catch(e){D={tx:[],who:{},hide:false};}}
 load();
-function save(){try{
+function save(){luuMay();syncSoon();}
+/* ghi xuống máy, có gộp với bản đang lưu — syncPull cũng dùng (17/12: trước đây nó ghi thẳng, đè mất khoản tab khác vừa lưu) */
+function luuMay(){try{
   /* gộp với bản đang lưu: khoản nào tab khác đã ghi mà D chưa có thì giữ lại (trừ khoản chính tab này vừa xoá) */
   const cur=JSON.parse(localStorage.getItem(LK)||'{}'),have=new Set(D.tx.map(x=>x.id));
   (cur.tx||[]).forEach(x=>{if(txOk(x)&&!have.has(x.id)&&!gone.has(x.id))D.tx.push(x);});
@@ -10648,9 +10685,9 @@ function save(){try{
   if(cur.bud&&typeof cur.bud==='object'&&(!D.bud||(cur.bud.u||0)>(D.bud.u||0)))D.bud=cur.bud;
   if(Array.isArray(cur.no)){D.no=D.no||[];cur.no.forEach(y=>{if(!y||!y.id)return;const i=D.no.findIndex(x=>x.id===y.id);if(i<0)D.no.push(y);else if((y.u||0)>(D.no[i].u||0))D.no[i]=y;});if(cur.noSeed)D.noSeed=1;}
   if(Array.isArray(cur.mon)){D.mon=D.mon||[];cur.mon.forEach(y=>{if(!monOk(y))return;const i=D.mon.findIndex(x=>x.id===y.id);if(i<0)D.mon.push(y);else if((y.u||0)>(D.mon[i].u||0))D.mon[i]=y;});}
+  if(cur.ngay&&typeof cur.ngay==='object'&&(!D.ngay||(cur.ngay.u||0)>(D.ngay.u||0)))D.ngay=cur.ngay;
   if(cur.mv){D.mv=D.mv||[];const hm=new Set(D.mv.map(m=>m.id));cur.mv.forEach(m=>{if(!hm.has(m.id))D.mv.push(m);});}
-  localStorage.setItem(LK,JSON.stringify(D));}catch(e){toast('không lưu được — trình duyệt đang chặn bộ nhớ');}
-  syncSoon();}
+  localStorage.setItem(LK,JSON.stringify(D));}catch(e){toast('không lưu được — bộ nhớ máy đầy hoặc bị chặn');}}
 const money=n=>D.hide?'•••':Math.round(n).toLocaleString('vi-VN');
 const short=n=>{if(D.hide)return'•••';const a=Math.abs(n);if(a>=1e9)return (a/1e9).toFixed(a>=1e10?1:2).replace(/\.?0+$/,'').replace('.',',')+' tỷ';return a>=1e6?(a/1e6).toFixed(a>=1e7?1:2).replace(/\.?0+$/,'').replace('.',',')+'tr':a>=1e3?Math.round(a/1e3)+'K':''+a;};
 
@@ -10774,7 +10811,7 @@ function home(){
       <span style="display:flex;gap:8px"><button class="eye2 add" data-tab="tay" aria-label="ghi tay">＋</button><button class="eye2" id="fnd" aria-label="tìm kiếm">🔍</button><button class="eye2" id="eye" aria-label="ẩn số">${D.hide?'🙈':'👁'}</button></span></div>`}
     ${location.host==='quet-chi.github.io'?`<div class="warn" style="margin:0 0 12px;line-height:1.55">📍 <b>Địa chỉ cũ</b> — mạng nhà hay chặn trang này.
       Bật <b>☁ Tự đồng bộ</b> ở Cài đặt (cùng mật khẩu) để các khoản cũ lên Mac, rồi dùng <b>quet-chi-sync.web.app</b>.</div>`:''}
-    ${VO&&jarOnly()?voHero(s):`<button class="hcard" data-tab="tk">
+    ${VO?'<div class="c2w"><div class="c1">':''}${VO&&jarOnly()?voHero(s):`<button class="hcard" data-tab="tk">
       <div class="hcl">Tháng ${now.getMonth()+1} đã chi</div>
       <div class="hcv">${money(s.mo)}<small> đ</small></div>
       <div class="hcd">${dl!=null?`<span class="dchip ${dl>=0?'up':'dn'}">${dl>=0?'▲':'▼'} ${Math.abs(dl).toFixed(0)}%</span><span class="dsub">so cùng kỳ tháng trước</span>`:'<span class="dsub">chạm để xem thống kê ›</span>'}</div>
@@ -10793,10 +10830,10 @@ function home(){
     ${(()=>{const due=recDue();return due.length?`<div class="due"><div class="dueh">⏰ Đến hạn</div>${due.map(r=>`<div class="duer"><span>${cat(r.cat)[2]}</span><span class="n">${esc(D.hide&&(r.cat==='giadinh'||r.cat==='bieu')?SH[r.cat]:r.name)}<small>ngày ${r.day} · ${wName(r.via||'mb')}</small></span><b>${short(r.amt)}</b><button data-rw="${r.id}">Ghi</button><button class="sk" data-rs="${r.id}">Bỏ</button></div>`).join('')}</div>`:'';})()}
     ${true?'':(()=>{const ws=WALLETS.map(([k,n,ic])=>({k,n,ic,i:wInfo(k)})).filter(w=>w.i);
       return `<div class="wstrip">${ws.map(w=>`<button class="wcard" data-wv="${w.k}"><span>${w.ic} ${w.n}</span><b>${money(w.i.bal)}</b></button>`).join('')}<button class="wcard add" data-wv="">${ws.length?'＋':'💼 Thêm số dư ví'}</button></div>`;})()}
-    <div class="lh"><span>${VO?'Giao dịch tháng '+(now.getMonth()+1):'Giao dịch gần đây'}</span>${L.length?'<small class="lhh">chạm để sửa · vuốt trái để xoá</small>':''}</div>
+    ${VO?'</div><div class="c2">':''}<div class="lh"><span>${VO?'Giao dịch tháng '+(now.getMonth()+1):'Giao dịch gần đây'}</span>${L.length?'<small class="lhh">chạm để sửa · vuốt trái để xoá</small>':''}</div>
     ${L.length?list:VO&&D.tx.length?'<div class="empty">Tháng này chưa có khoản nào.<br>Khoản tháng trước xem ở <b>Thống kê</b>.</div>':syncCfg()?'<div class="empty">Chưa có khoản nào.<br>Lần tới trả tiền, bấm nút <b>Quét</b> ở giữa thanh dưới.</div>'
       :`<div class="empty">Sổ ở chỗ này đang trống.<br>Đã dùng app ở chỗ khác (icon khác, Safari)?<br><button class="cta" id="pullsy" style="margin-top:14px">☁ Bật đồng bộ để kéo dữ liệu về</button></div>`}
-  </div>${tabbar('so')}`;
+  ${VO?'</div></div>':''}</div>${tabbar('so')}`;
   bindTabs();
   $('eye').onclick=()=>{D.hide=!D.hide;save();render();};
   $('fnd').onclick=()=>{S={v:'find'};render();};
@@ -11106,7 +11143,7 @@ function jarfView(){const J=jarsOf(),x=S.id?J.find(j=>j.id===S.id):null,used=new
 /* ── Cài đặt: đồng bộ, ẩn số, chép tay, phiên bản ── */
 function caiView(){const c=syncCfg(),n=syncPending(),s=stats();
   const row=(id,ic,t,sub,right)=>`<button class="srow" id="${id}"><span class="sic">${ic}</span><span class="st"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sr">${right||'›'}</span></button>`;
-  $('app').innerHTML=`<div class="wrap hm2">
+  $('app').innerHTML=`<div class="wrap hm2 cot">
     <div class="topb"><div><div class="hi">${VO?'Của mình':'Quét chi'}</div><b>Cài đặt</b></div></div>
     <div class="sgrp"><div class="sgl">${VO?'Nhà mình':'Gia đình'}</div>
       ${(()=>{const L=nqList();return row('s_ngay','🎂','Ngày quan trọng',L.length?esc(L[0].x.n)+' · '+nqCon(L[0].con).toLowerCase():'sinh nhật, ngày cưới, ngày mua nhà…');})()}</div>
@@ -11336,7 +11373,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
 /* quay lại từ MB → hỏi lại nếu chưa chuyển */
 let pendingUndo=null;
-const refresh=()=>{load();if(S.v!=='scan'&&S.v!=='amt')render();};
+const refresh=()=>{if(dangGo())return;load();if(S.v!=='scan'&&S.v!=='amt')render();};
 window.addEventListener('storage',e=>{if(e.key===LK)refresh();});
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh();syncSoon();
@@ -11413,7 +11450,7 @@ function tkView(){
   $('app').innerHTML=`<div class="wrap tk hm2">
     <div class="topb"><div><div class="hi">Chi tiêu</div><b>Thống kê</b></div></div>
     <div class="mnav2"><button id="pv" ${m<=first?'disabled':''} aria-label="tháng trước">‹</button><b>Tháng ${+m.slice(5)} · ${m.slice(0,4)}</b><button id="nx" ${isCur?'disabled':''} aria-label="tháng sau">›</button></div>
-    <div class="hero">
+    ${VO?'<div class="c2w"><div class="c1">':''}<div class="hero">
       <div class="hl">${isCur?'Đã chi tới hôm nay':'Tổng chi tháng'}</div>
       <div class="hv">${money(tot)}<small> đ</small></div>
       <div class="hd">${delta||'<span class="dsub">chưa có tháng trước để so</span>'}</div>
@@ -11427,7 +11464,7 @@ function tkView(){
         <span class="tnm">${esc(j.n)}<small>${L.filter(x=>jarIdOf(x)===j.id).length} khoản${j.amt?' · '+(l<0?'<span class="tup">lố '+short(-l)+'</span>':'còn '+short(l)):''}</small></span><span class="tpc">${Math.round(j.sp/T*100)}%</span><span class="tv">${short(j.sp)}</span></button>`;}).join('')}</div>`;})()
     :`<div class="tkc"><div class="tkh"><span>Theo loại</span><small>chạm để xem các khoản</small></div>
       <div class="segbar">${seg}</div>${catRows}</div>`}
-    <div class="tkc"><div class="tkh"><span>Theo ngày</span><small>— — trung bình ${short(avg)}/ngày</small></div>
+    ${VO?'</div><div class="c2">':''}<div class="tkc"><div class="tkh"><span>Theo ngày</span><small>— — trung bình ${short(avg)}/ngày</small></div>
       <svg class="dch" viewBox="0 0 ${W} ${H+16}" preserveAspectRatio="none">${bars}
         <line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="4 3"/>
         ${[1,Math.ceil(dim/2),dim].map(d=>`<text x="${((d-1)*(bw+2)+bw/2).toFixed(1)}" y="${H+12}" text-anchor="middle">${d}</text>`).join('')}</svg>
@@ -11440,7 +11477,7 @@ function tkView(){
       ${big.map(x=>{const p=x.d.split('-');return `<div class="tli" data-ed2="${x.id}"><span>${p[2]}/${p[1]}</span><span class="n">${jarOnly()?jarInfo(x).ic:cat(x.cat)[2]} ${esc(kinName(x))}${x.once?' <small>· 1 lần</small>':''}</span><b>${short(mineOf(x))}</b></div>`;}).join('')}</div>`
     :'<div class="empty">Tháng này chưa có khoản nào.</div>'}
     <div class="note">${[nap?'Không tính '+short(nap)+' tiền của mình chuyển vào tiết kiệm.':'',L.some(x=>x.mine!=null)?'Khoản trả dùm chỉ tính phần của mình.':'',once?'Có '+short(once)+' khoản 1 lần.':''].filter(Boolean).join(' ')}</div>
-  </div>${tabbar('tk')}`;
+  ${VO?'</div></div>':''}</div>${tabbar('tk')}`;
   bindTabs();
   const go=k=>{S.m=mAdd(m,k);S.fc=null;S.dsel=null;render();};
   $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
@@ -11486,8 +11523,8 @@ async function deriveSync(pass){const enc=new TextEncoder(),base=await crypto.su
   return{vid:[...v.slice(0,20)].map(b=>b.toString(16).padStart(2,'0')).join(''),k:b64(k)};}
 function syncCfg(){try{return JSON.parse(localStorage.getItem(SYNC_KEY)||'null');}catch(e){return null;}}
 function syncSet(c){try{c?localStorage.setItem(SYNC_KEY,JSON.stringify(c)):localStorage.removeItem(SYNC_KEY);}catch(e){}}
-async function sealed(k,obj){const key=await crypto.subtle.importKey('raw',unb64(k),'AES-GCM',false,['encrypt']);
-  const iv=crypto.getRandomValues(new Uint8Array(12));
+async function sealed(k,obj,iv0){const key=await crypto.subtle.importKey('raw',unb64(k),'AES-GCM',false,['encrypt']);
+  const iv=iv0||crypto.getRandomValues(new Uint8Array(12));
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));
   const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return b64(out);}
 const memoOf=x=>dispName(x)+(x.note?' — '+x.note:'')+(x.via&&x.via!=='mb'?' ('+viaName(x.via)+')':'');
@@ -11499,10 +11536,36 @@ function syncSoon(){if(syncCfg()){clearTimeout(syncT);syncT=setTimeout(syncNow,6
 /* khoản chưa gửi = nội dung khác bản đã gửi. Đọc sổ từ bộ nhớ (không từ D) — tab cũ không làm gửi nhầm "đã xoá" */
 function syncPending(){const c=syncCfg();if(!c)return 0;const sent=c.sent||{};let n=0;
   let cur=[];try{cur=JSON.parse(localStorage.getItem(LK)||'{}').tx||[];}catch(e){}
-  cur.forEach(x=>{if(txOk(x)&&sent[x.id]!==hashOf(payOf(x)))n++;});return n;}
+  cur.forEach(x=>{if(txOk(x)&&sent[x.id]!==hashOf(payOf(x)))n++;});return n+monKet().length;}
+/* món chưa lên được bản sao lưu */
+function monKet(){const c=syncCfg();if(!c)return[];const ms=c.msent||{};return(D.mon||[]).filter(y=>monOk(y)&&ms[y.id]!==hashOf(y));}
 async function fbPut(c,id,p){const r=await fetch(fbDoc(c.vid,id),{method:'PATCH',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({fields:{c:{stringValue:await sealed(c.k,p)},t:{integerValue:String(Date.now())}}})});
-  if(!r.ok)throw new Error('Firebase trả '+r.status);}
+  if(!r.ok)throw Object.assign(new Error('Firebase trả '+r.status),{st:r.status});}
+/* MÓN CÓ ẢNH (17/12, vợ Mau mất món khi đổi máy): luật Firestore chỉ nhận tối đa 7.999 ký tự mỗi doc, món có ảnh ~40–70 nghìn →
+   bị từ chối 403, và lỗi đó dừng luôn mọi món xếp sau + tiền tháng. Nay: phần chữ nằm ở z-mon-<id> như cũ; phần nặng (ảnh, chữ quá dài)
+   mã hoá rồi cắt khúc, để ở THƯ MỤC RIÊNG (sinh từ vid) nên danh sách đồng bộ vẫn nhẹ, máy nào thiếu mới tải.
+   Khúc gửi trước, z-mon gửi sau cùng → đã thấy z-mon là chắc chắn đủ khúc. Tên khúc theo mã nội dung → không bao giờ đè ảnh cũ. */
+const FB_MAX=7900,sealLen=o=>Math.ceil((28+new TextEncoder().encode(JSON.stringify(o)).length)/3)*4;
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join('');
+const sha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const anhVid=async c=>hex((await sha('quetchi/anh|'+c.vid)).slice(0,20));
+async function nhom(n,viec){for(let i=0;i<n;i+=5)await Promise.all(Array.from({length:Math.min(5,n-i)},(_,j)=>viec(i+j)));}
+async function monGui(c,y,as){
+  if(!y.anh&&sealLen({mon:y})<=FB_MAX){await fbPut(c,'z-mon-'+y.id,{mon:y});return;}
+  const dau=Object.assign({},y),nang={},tach=k=>{if(y[k]){nang[k]=y[k];delete dau[k];}};
+  tach('anh');const to={h:'0'.repeat(24),n:999,f:['anh','nl','cach','gc']};if(sealLen({mon:dau,to})>FB_MAX)['nl','cach','gc'].forEach(tach);
+  const chu=JSON.stringify(nang),h=hex((await sha(chu)).slice(0,12)),iv=(await sha(c.k+'|'+chu)).slice(0,12),ma=await sealed(c.k,nang,iv),n=Math.ceil(ma.length/FB_MAX);
+  if(as[y.id]!==h){const v=await anhVid(c);
+    await nhom(n,async i=>{const r=await fetch(fbDoc(v,y.id+'-'+h+'-'+i),{method:'PATCH',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fields:{c:{stringValue:ma.slice(i*FB_MAX,(i+1)*FB_MAX)},t:{integerValue:String(Date.now())}}})});
+      if(!r.ok)throw Object.assign(new Error('Firebase trả '+r.status),{st:r.status});});as[y.id]=h;}
+  await fbPut(c,'z-mon-'+y.id,{mon:dau,to:{h,n,f:Object.keys(nang)}});}
+async function monTai(c,id,to){if(!to||!/^[0-9a-f]{24}$/.test(to.h)||!(to.n>0&&to.n<400))return null;const v=await anhVid(c),K=[];
+  await nhom(to.n,async i=>{const r=await fetch(fbDoc(v,id+'-'+to.h+'-'+i));if(!r.ok)throw new Error('Firebase trả '+r.status);K[i]=(await r.json()).fields.c.stringValue;});
+  const o=await unseal(c.k,K.join('')),z={};['anh','nl','cach','gc'].forEach(k=>{if(typeof o[k]==='string')z[k]=o[k];});return z;}
+/* ĐANG GÕ DỞ một màn nhập: không vẽ lại, không thay sổ dưới chân (qua app khác rồi quay lại là mất chữ vừa gõ) */
+const dangGo=()=>['monf','ed','nof','spe','asf','bud','jarf','mvf'].includes(S.v);
 /* KÉO VỀ (05/10): mỗi icon trên màn hình chính có kho riêng — icon mới thì trống. Bật đồng bộ ở đâu thì kéo mọi khoản
    đã có trên Firebase (cùng mật khẩu = cùng thư mục) về đó: khoản chưa có thì thêm, khoản đã bị xoá nơi khác thì xoá.
    Khoản kéo về được đánh dấu "đã gửi" (sent) nên không bị gửi ngược lên. */
@@ -11513,6 +11576,7 @@ async function syncPull(c,sent,nsent,ast){nsent=nsent||{};ast=ast||{};
   let docs=[],tok='';
   do{const r=await fetch(base+'?pageSize=300'+(tok?'&pageToken='+encodeURIComponent(tok):''));
     if(!r.ok)throw new Error('Firebase trả '+r.status);const j=await r.json();docs=docs.concat(j.documents||[]);tok=j.nextPageToken||'';}while(tok);
+  while(dangGo())await new Promise(r=>setTimeout(r,700));
   load();const have=new Map(D.tx.map(x=>[x.id,x]));let add=0,del=0,noChg=0;
   for(const doc of docs){
     /* sổ nợ: gộp theo u (lần sửa) mới hơn */
@@ -11527,9 +11591,12 @@ async function syncPull(c,sent,nsent,ast){nsent=nsent||{};ast=ast||{};
     if(/\/z-ngay$/.test(doc.name)){let q;try{q=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}   /* ngày quan trọng */
       const y=q&&q.ngay;if(!y||typeof y!=='object'||!Array.isArray(y.L))continue;if(!D.ngay||(y.u||0)>(D.ngay.u||0)){D.ngay=y;noChg++;}if(hashOf(D.ngay)===hashOf(y))ast.n=hashOf(y);continue;}
     if(/\/z-mon-[^/]+$/.test(doc.name)){let q;try{q=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}   /* sổ món (07/12): gộp theo u */
-      const y=q&&q.mon;if(!monOk(y))continue;const ms=ast.m||(ast.m={});D.mon=D.mon||[];const i=D.mon.findIndex(x=>x.id===y.id);
-      if(i<0){D.mon.push(y);noChg++;}else if((y.u||0)>(D.mon[i].u||0)){D.mon[i]=y;noChg++;}
-      if(hashOf(D.mon.find(x=>x.id===y.id))===hashOf(y))ms[y.id]=hashOf(y);continue;}
+      let y=q&&q.mon;if(!monOk(y))continue;const ms=ast.m||(ast.m={}),to=q.to,as=ast.a||(ast.a={});D.mon=D.mon||[];
+      const co=D.mon.find(x=>x.id===y.id),thieu=to&&Array.isArray(to.f)&&(!co||to.f.some(k=>!co[k]));
+      if(co&&((co.u||0)>(y.u||0)||((co.u||0)===(y.u||0)&&!thieu))){if((co.u||0)===(y.u||0)){ms[y.id]=hashOf(co);if(to)as[y.id]=to.h;}continue;}
+      if(to){try{Object.assign(y,await monTai(c,y.id,to));as[y.id]=to.h;}catch(e){ast.loi=ast.loi||e;if(co)continue;}}   /* ảnh chưa tải được: vẫn hiện phần chữ, lần sau tải tiếp */
+      const i=D.mon.findIndex(x=>x.id===y.id);if(i>=0&&(D.mon[i].u||0)>(y.u||0))continue;   /* vừa sửa trong lúc tải */
+      if(i<0)D.mon.push(y);else D.mon[i]=y;noChg++;ms[y.id]=hashOf(y);continue;}
     if(/\/z-[^/]+$/.test(doc.name))continue;   /* z-taisan (tóm tắt tài sản từ Mac) và mọi doc z- khác — không phải khoản chi */
     let p;try{p=await unseal(c.k,doc.fields.c.stringValue);}catch(e){continue;}
     if(!p||!p.id||p.id==='undefined'||(!p.del&&!(typeof p.d==='string'&&isFinite(p.amt)&&p.amt>0)))continue;
@@ -11540,23 +11607,28 @@ async function syncPull(c,sent,nsent,ast){nsent=nsent||{};ast=ast||{};
     const x={id:p.id,ts:p.ts||Date.parse(p.d),d:p.d,amt:p.amt,name:p.memo||'',cat:p.cat,src:'tay',via:'mb',synced:true};
     if(p.mine!=null){x.mine=p.mine;x.nhan=false;}if(p.once)x.once=true;if(p.jar)x.jar=p.jar;
     D.tx.push(x);sent[x.id]=hashOf(payOf(x));add++;}
-  if(add||del||noChg){localStorage.setItem(LK,JSON.stringify(D));}
+  if(add||del||noChg)luuMay();
   return{add,del,noChg};}
-async function syncNow(){const c=syncCfg();if(!c||syncBusy||FB_PID.startsWith('__'))return;syncBusy=true;
-  const sent=Object.assign({},c.sent||{}),nsent=Object.assign({},c.nsent||{}),ast={h:c.asent,b:c.bsent,m:Object.assign({},c.msent||{})};let pulled=null;
-  try{pulled=await syncPull(c,sent,nsent,ast);
-    const cur=JSON.parse(localStorage.getItem(LK)||'{}').tx||[],seen=new Set();
-    for(const x of cur){if(!txOk(x))continue;seen.add(x.id);const p=payOf(x),h=hashOf(p);if(sent[x.id]===h)continue;await fbPut(c,x.id,p);sent[x.id]=h;}
-    for(const id of Object.keys(sent))if(!seen.has(id)){await fbPut(c,id,{id,del:true});delete sent[id];}
-    for(const y of (JSON.parse(localStorage.getItem(LK)||'{}').no||[])){if(!y||!y.id)continue;const h=hashOf(y);if(nsent[y.id]===h)continue;await fbPut(c,'z-no-'+y.id,{no:y});nsent[y.id]=h;}
-    {const A=JSON.parse(localStorage.getItem(LK)||'{}').as;if(A&&typeof A==='object'){const h=hashOf(A);if(ast.h!==h){await fbPut(c,'z-as',{as:A});ast.h=h;}}}
-    for(const y of (JSON.parse(localStorage.getItem(LK)||'{}').mon||[])){if(!monOk(y))continue;const h=hashOf(y);if(ast.m[y.id]===h)continue;await fbPut(c,'z-mon-'+y.id,{mon:y});ast.m[y.id]=h;}
-    {const B=JSON.parse(localStorage.getItem(LK)||'{}').bud;if(B&&typeof B==='object'){const h=hashOf(B);if(ast.b!==h){await fbPut(c,'z-bud',{bud:B});ast.b=h;}}}
-    {const N=JSON.parse(localStorage.getItem(LK)||'{}').ngay;if(N&&typeof N==='object'&&Array.isArray(N.L)){const h=hashOf(N);if(ast.n!==h){await fbPut(c,'z-ngay',{ngay:N});ast.n=h;}}}
-    syncErr='';}
+/* 17/12: một thứ bị từ chối thì ghi lỗi rồi GỬI TIẾP thứ khác (trước đây dừng cả loạt). Mất mạng / máy chủ quá tải thì mới dừng. */
+let syncLai=false;
+async function syncNow(){const c=syncCfg();if(!c||FB_PID.startsWith('__'))return;if(syncBusy){syncLai=true;return;}syncBusy=true;syncLai=false;
+  const sent=Object.assign({},c.sent||{}),nsent=Object.assign({},c.nsent||{}),ast={h:c.asent,b:c.bsent,n:c.gsent,m:Object.assign({},c.msent||{}),a:Object.assign({},c.psent||{})};let pulled=null,loi=null;
+  const gui=async f=>{try{await f();}catch(e){if(e&&(e.st===400||e.st===403||e.st===413)){loi=loi||e;return;}throw e;}};
+  const so=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}');}catch(e){return{};}};
+  try{pulled=await syncPull(c,sent,nsent,ast);loi=ast.loi||null;
+    const cur=so().tx||[],seen=new Set();
+    for(const x of cur){if(!txOk(x))continue;seen.add(x.id);const p=payOf(x),h=hashOf(p);if(sent[x.id]===h)continue;await gui(async()=>{await fbPut(c,x.id,p);sent[x.id]=h;});}
+    for(const id of Object.keys(sent))if(!seen.has(id))await gui(async()=>{await fbPut(c,id,{id,del:true});delete sent[id];});
+    for(const y of (so().no||[])){if(!y||!y.id)continue;const h=hashOf(y);if(nsent[y.id]===h)continue;await gui(async()=>{await fbPut(c,'z-no-'+y.id,{no:y});nsent[y.id]=h;});}
+    {const A=so().as;if(A&&typeof A==='object'){const h=hashOf(A);if(ast.h!==h)await gui(async()=>{await fbPut(c,'z-as',{as:A});ast.h=h;});}}
+    {const B=so().bud;if(B&&typeof B==='object'){const h=hashOf(B);if(ast.b!==h)await gui(async()=>{await fbPut(c,'z-bud',{bud:B});ast.b=h;});}}
+    {const N=so().ngay;if(N&&typeof N==='object'&&Array.isArray(N.L)){const h=hashOf(N);if(ast.n!==h)await gui(async()=>{await fbPut(c,'z-ngay',{ngay:N});ast.n=h;});}}
+    for(const y of (so().mon||[])){if(!monOk(y))continue;const h=hashOf(y);if(ast.m[y.id]===h)continue;await gui(async()=>{await monGui(c,y,ast.a);ast.m[y.id]=h;});}
+    if(loi)throw loi;syncErr='';}
   catch(e){syncErr=navigator.onLine===false?'mất mạng':String(e.message||e);}
-  const c2=syncCfg();if(c2&&c2.vid===c.vid){c2.sent=sent;c2.nsent=nsent;c2.asent=ast.h;c2.bsent=ast.b;c2.msent=ast.m;if(!syncErr)c2.last=Date.now();syncSet(c2);}
+  const c2=syncCfg();if(c2&&c2.vid===c.vid){c2.sent=sent;c2.nsent=nsent;c2.asent=ast.h;c2.bsent=ast.b;c2.gsent=ast.n;c2.msent=ast.m;c2.psent=ast.a;if(!syncErr)c2.last=Date.now();syncSet(c2);}
   syncBusy=false;if(S.v==='home'||S.v==='sync'||S.v==='cai'||S.v==='tk'||(VO&&S.v==='ts')||S.v==='mond'||(S.v==='mon'&&document.activeElement!==$('mq')))render();
+  if(syncLai)syncSoon();   /* có thay đổi trong lúc đang gửi → gửi tiếp */
   if(pulled&&pulled.add)toast('☁ đã kéo về '+pulled.add+' khoản từ đồng bộ');}
 window.addEventListener('online',syncSoon);
 
@@ -12152,7 +12224,7 @@ function tsView(){const real=tsOpen(),a0=VO?voSummary():tsLive(tsGet()),a=VO?(re
       ${a.soon.map(x=>{const dd=Math.round((new Date(x.d)-new Date(today()))/864e5);return `<div class="tli"><span>${x.d.slice(8)}/${x.d.slice(5,7)}</span><span class="n">${esc(x.name)}${x.ef?' <small>· KC</small>':''}<small> · còn ${dd} ngày</small></span><b>${Sh(x.v)}</b></div>`;}).join('')}
     </div>`}
     <div class="note">${VO&&a.fake?'Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):VO?(a.gt?'Giá vàng (BTMC, giá mua vào) lúc '+new Date(a.gt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' · ':'')+'lãi tính tới hôm nay':a.fake?'Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'Cập nhật từ sổ trên Mac '+(ago<60?ago+' phút':ago<1440?Math.round(ago/60)+' giờ':Math.round(ago/1440)+' ngày')+' trước'+(a.gt?' · giá vàng, crypto lúc '+new Date(a.gt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'')+(tsErr?' · '+esc(tsErr):'')+'. Tiết kiệm mới hơn: mở khoá sổ trên Mac.'}</div>`;}
-  $('app').innerHTML=`<div class="wrap hm2">
+  $('app').innerHTML=`<div class="wrap hm2 cot">
     <div class="topb"><div><div class="hi">${VO?'Của mình':'Tiền riêng'}</div><b>Tài sản</b></div>
       <span style="display:flex;gap:8px;align-items:center">${VO?`<button class="eye2${real?' unl':''}" id="tslk" aria-label="${real?'khoá lại':'mở số thật'}">${real?'🔓':'🔒'}</button>${real?'<button class="eye2 add" id="asplus" aria-label="thêm">＋</button>':''}`:''}<button class="eye2" id="tsr" aria-label="tải lại">↻</button></span></div>
     ${body}</div>${tabbar('ts')}`;
@@ -12182,6 +12254,13 @@ const monHinh=y=>{const k=monLo(y).find(n=>MON_HINH[n]);return k?MON_HINH[k]:['�
 const MON_CHO=(VO?'vo_':'')+'quetchi_mon_cho';
 const monCho=()=>{try{const v=JSON.parse(localStorage.getItem(MON_CHO)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}};
 const monChoSet=(id,arr)=>{try{const v=monCho();if(arr.length)v[id]=arr;else delete v[id];localStorage.setItem(MON_CHO,JSON.stringify(v));}catch(e){}};
+/* món đang ghi dở: giữ trên máy từng chữ — qua TikTok xem rồi quay lại, hay máy tự tắt app, vẫn còn (17/12) */
+const MON_NH=(VO?'vo_':'')+'quetchi_mon_nhap';
+const monNhap=()=>{try{const v=JSON.parse(localStorage.getItem(MON_NH)||'null');return v&&typeof v==='object'&&v.fv?v:null;}catch(e){return null;}};
+const monNhapSet=v=>{try{v?localStorage.setItem(MON_NH,JSON.stringify(v)):localStorage.removeItem(MON_NH);}catch(e){}};
+/* màn gập mở ra (Z Fold): Sổ món thành hai cột, danh sách bên trái – món bên phải */
+const MQW=matchMedia('(min-width:700px)'),rong=()=>VO&&MQW.matches;
+MQW.addEventListener('change',()=>{if(VO&&(S.v==='mon'||S.v==='mond'))render();});
 const monL=()=>(D.mon||[]).filter(y=>monOk(y)&&!y.del);
 const monImg=v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';
 const monUrl=v=>typeof v==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(v)?v:'';
@@ -12190,33 +12269,50 @@ const monD=t=>{if(!t)return'';const d=new Date(t);return pad2(d.getDate())+'/'+p
 function monPut(y){y.u=Date.now();D.mon=D.mon||[];const i=D.mon.findIndex(x=>x.id===y.id);if(i<0)D.mon.push(y);else D.mon[i]=y;save();}
 /* 07/12 Mau: "simple dễ thao tác" → một hàng lọc duy nhất (Tất cả · Chưa nấu · Ưng · các loại), bốc món thành nút nhỏ trên đầu */
 function monList(){const f=S.mf||'all',q=monQn(S.mq||''),el=$('mlist');if(!el)return;const L=monL();
+  const ket=new Set(syncErr?monKet().map(y=>y.id):[]);
   const R=L.filter(y=>(f==='all'||(f==='chua'&&!y.da)||(f==='thich'&&y.thich)||(f.startsWith('lo:')&&monLo(y).includes(f.slice(3))))&&(!q||monQn([y.ten,y.nl,y.cach,y.gc,y.nguon,monLo(y).join(' ')].join(' ')).includes(q)))
     .sort((a,b)=>(b.tao||0)-(a.tao||0));
   el.innerHTML=!L.length?'<div class="empty">Chưa có món nào.<br>Thấy món ngon thì bấm <b>＋ Ghi món</b> nhé.</div>'
     :!R.length?'<div class="empty">Không thấy món nào.</div>'
-    :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow" data-mon="${esc(y.id)}">${a?`<div class="ic mth"><img src="${a}" alt=""></div>`:(()=>{const[e,c]=monHinh(y);return `<div class="ic mth" style="background:${c}1F;font-size:1.45rem" aria-hidden="true">${e}</div>`;})()}
-      <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[monLo(y).map(esc).join(', '),y.da?'<span style="color:var(--accent)">✓ đã nấu</span>':''].filter(Boolean).join(' · ')}</div></div>
+    :R.map(y=>{const a=monImg(y.anh);return `<button class="row mrow${rong()&&y.id===S.id?' sel':''}" data-mon="${esc(y.id)}">${a?`<div class="ic mth"><img src="${a}" alt=""></div>`:(()=>{const[e,c]=monHinh(y);return `<div class="ic mth" style="background:${c}1F;font-size:1.45rem" aria-hidden="true">${e}</div>`;})()}
+      <div class="mid"><div class="n">${esc(y.ten||'Món chưa đặt tên')}</div><div class="s">${[monLo(y).map(esc).join(', '),y.da?'<span style="color:var(--accent2)">✓ đã nấu</span>':'',ket.has(y.id)?'<span style="color:var(--warn)">chưa sao lưu</span>':''].filter(Boolean).join(' · ')}</div></div>
       <div class="r">${y.thich?'<span class="mst" aria-label="ưng">★</span>':''}</div></button>`;}).join('');
   el.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{S={v:'mond',id:b.dataset.mon,mf:S.mf,mq:S.mq};render();});}
+function monBao(){const n=syncErr?monKet().filter(y=>!y.del).length:0;
+  return !syncCfg()?'<div class="warn" style="margin:0 0 12px">⚠ Sổ này <b>chưa được sao lưu</b>. Mở lại đúng đường link đã gửi để khỏi mất món khi đổi máy.</div>'
+    :n?`<button class="warn mbao" id="mlai">⚠ ${n} món chưa sao lưu được <b>Thử lại</b></button>`:'';}
 function monView(){const L=monL(),chua=L.filter(y=>!y.da).length;let f=S.mf||'all';
   const lo=MON_LOAI.filter(n=>L.some(y=>monLo(y).includes(n))).concat([...new Set(L.flatMap(monLo))].filter(n=>!MON_LOAI.includes(n)));
   if(f.startsWith('lo:')&&!lo.includes(f.slice(3)))f=S.mf='all';
   const chip=(v,l)=>`<button class="fc${f===v?' on':''}" data-mf="${esc(v)}">${l}</button>`;
-  $('app').innerHTML=`<div class="wrap">
-    <div class="top"><b>Sổ món của Xuỳ</b>${chua>=2?'<button class="chipb" id="mrand"><span style="margin-right:5px">🎲</span>Nấu gì đây?</button>':''}</div>
+  const W=rong(),nh=monNhap(),dd=nh&&!nh.id;
+  /* hai cột: món đang chọn ở bên phải; chưa chọn thì lấy món đầu danh sách. Giữ chỗ cuộn khi vẽ lại */
+  const cu=document.querySelector('.mL'),cuR=document.querySelector('.mR'),cy=cu?cu.scrollTop:0,ry=cuR&&cuR.dataset.id===S.id?cuR.scrollTop:0;
+  if(W&&!L.some(y=>y.id===S.id)){const d=L.slice().sort((a,b)=>(b.tao||0)-(a.tao||0))[0];S.id=d?d.id:undefined;}
+  const ds=`<div class="top mtop"><b>Sổ món của Xuỳ</b>${chua>=2?'<button class="chipb" id="mrand"><span style="margin-right:5px">🎲</span>Nấu gì đây?</button>':''}</div>
+    ${monBao()}
     ${L.length>3?`<input class="msq" id="mq" type="search" placeholder="Tìm món…" aria-label="Tìm món" value="${esc(S.mq||'')}">`:''}
     ${L.length?`<div class="mch mch1">${chip('all','Tất cả')}${chip('chua','Chưa nấu')}${chip('thich','★ Ưng')}${lo.map(n=>chip('lo:'+n,esc(n))).join('')}</div>`:''}
-    <div id="mlist"></div><div style="height:70px"></div>
-  </div><button class="mfab" id="madd">＋ Ghi món</button>${tabbar('mon')}`;
-  bindTabs();monList();
+    <div id="mlist"></div><div style="height:70px"></div>`,nut=`<button class="mfab" id="madd">${dd?'✎ Ghi tiếp món dở':'＋ Ghi món'}</button>`;
+  const y=W&&L.find(x=>x.id===S.id);
+  $('app').innerHTML=W?`<div class="m2"><div class="mLw"><div class="mL">${ds}</div>${nut}</div><div class="mR" data-id="${esc(S.id||'')}">${y?'<div class="mRi">'+monChiTiet(y,true)+'</div>':'<div class="empty" style="margin-top:30vh">Món đã ghi sẽ hiện ở đây.</div>'}</div></div>${tabbar('mon')}`
+    :`<div class="wrap">${ds}</div>${nut}${tabbar('mon')}`;
+  if(y)monChiTietGan(y,{mf:S.mf,mq:S.mq});
+  if(W){document.querySelector('.mL').scrollTop=cy;document.querySelector('.mR').scrollTop=ry;}
+  if($('mlai'))$('mlai').onclick=()=>{toast('đang gửi lại…');syncNow();};
+  bindTabs();monList();if(W)document.querySelector('.mL').scrollTop=cy;
   if($('mq'))$('mq').oninput=e=>{S.mq=e.target.value;monList();};
   document.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{S.mf=b.dataset.mf;document.querySelectorAll('[data-mf]').forEach(x=>x.classList.toggle('on',x===b));monList();});
   $('madd').onclick=()=>{S={v:'monf',mf:S.mf,mq:S.mq};render();};
   if($('mrand'))$('mrand').onclick=()=>{const c=monL().filter(y=>!y.da);if(c.length){S={v:'mond',id:c[Math.floor(Math.random()*c.length)].id,boc:1,mf:S.mf,mq:S.mq};render();}};}
 function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.mf,mq:S.mq,ml:S.ml};render();return;}
-  const a=monImg(y.anh),u=monUrl(y.link),nl=String(y.nl||'').split('\n').map(s=>s.trim()).filter(Boolean),bk={mf:S.mf,mq:S.mq,ml:S.ml};
-  $('app').innerHTML=`<div class="sheet"><div class="wrap">
-    <div class="bar1"><button class="back bk2" id="bk">‹ Sổ món</button><b></b><button class="back bk2" id="med" style="text-align:right">Sửa</button></div>
+  if(rong()){monView();return;}
+  const o=document.querySelector('.sheet[data-mon1]'),cy=o&&o.dataset.mon1===y.id?o.scrollTop:0;
+  $('app').innerHTML=`<div class="sheet" data-mon1="${esc(y.id)}"><div class="wrap">${monChiTiet(y)}</div></div>`;if(cy)document.querySelector('.sheet').scrollTop=cy;
+  monChiTietGan(y,{mf:S.mf,mq:S.mq,ml:S.ml});}
+function monChiTiet(y,W){const a=monImg(y.anh),u=monUrl(y.link),nl=String(y.nl||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  return `
+    <div class="bar1">${W?'<span></span>':'<button class="back bk2" id="bk">‹ Sổ món</button>'}<b></b><button class="back bk2" id="med" style="text-align:right">Sửa</button></div>
     ${S.boc?'<div class="note" style="text-align:left;margin:0">🎲 Hôm nay nấu món này nhé:</div>':''}
     <h2 style="margin:6px 0 2px;font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere">${esc(y.ten||'Món chưa đặt tên')}</h2>
     <div class="note" style="text-align:left;margin:0">${monLo(y).length?'<b>'+monLo(y).map(esc).join(', ')+'</b> · ':''}${y.nguon?'Xem trên <b>'+esc(y.nguon)+'</b> · ':''}ghi ${monD(y.tao)}${y.da?' · <span style="color:var(--accent)">đã nấu '+monD(y.daNgay)+'</span>':''}</div>
@@ -12226,9 +12322,9 @@ function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.m
     ${y.cach?`<div class="msec">Cách nấu</div><p class="mtx">${esc(y.cach)}</p>`:''}
     ${y.gc?`<div class="msec">Ghi chú</div><p class="mtx">${esc(y.gc)}</p>`:''}
     <div class="mbt"><button class="cta" id="mda">${y.da?'Bỏ “đã nấu”':'✓ Nấu rồi'}</button><button class="cta ghost" id="mth">${y.thich?'★ Ưng':'☆ Ưng'}</button></div>
-    <button class="mlink" id="mxo" style="display:block;margin:28px auto 0;color:var(--bad,#C2410C)">Xoá món này</button>
-  </div></div>`;
-  $('bk').onclick=()=>{S={v:'mon',...bk};render();};
+    <button class="mlink" id="mxo" style="display:block;margin:28px auto 0;color:var(--bad,#C2410C)">Xoá món này</button>`;}
+function monChiTietGan(y,bk){
+  if($('bk'))$('bk').onclick=()=>{S={v:'mon',...bk};render();};
   $('med').onclick=()=>{S={v:'monf',id:y.id,...bk};render();};
   document.querySelectorAll('[data-nl]').forEach(b=>b.onchange=()=>{monChoSet(y.id,[...document.querySelectorAll('[data-nl]:checked')].map(x=>+x.dataset.nl));if($('mclr'))$('mclr').hidden=!document.querySelector('[data-nl]:checked');});
   if($('mclr'))$('mclr').onclick=()=>{monChoSet(y.id,[]);document.querySelectorAll('[data-nl]').forEach(x=>x.checked=false);$('mclr').hidden=true;};
@@ -12239,28 +12335,31 @@ function mondView(){const y=monL().find(x=>x.id===S.id);if(!y){S={v:'mon',mf:S.m
 /* 07/12 Mau: form gọn — tên · loại · nguyên liệu · cách nấu · ảnh · link. Bỏ "thấy ở đâu" (tự đoán từ link) và ghi chú; nút Lưu luôn ở đáy */
 const monNguon=l=>/tiktok/i.test(l)?'TikTok':/youtu/i.test(l)?'YouTube':/facebook|fb\.(com|watch)/i.test(l)?'Facebook':/instagram/i.test(l)?'Instagram':'';
 function monfView(){const y=S.id?monL().find(x=>x.id===S.id):null,bk={mf:S.mf,mq:S.mq};
+  if(S.fv===undefined){const n=monNhap();if(n&&(n.id||'')===(S.id||'')){S.fv=n.fv;S.lo=Array.isArray(n.lo)?n.lo:[];S.anh=monImg(n.anh);setTimeout(()=>toast('còn món đang ghi dở — ghi tiếp nhé'),50);}}
   if(S.anh===undefined)S.anh=y?monImg(y.anh):'';if(S.lo===undefined)S.lo=y?monLo(y):[];
   const v=k=>esc(S.fv&&S.fv[k]!=null?S.fv[k]:y?y[k]||'':'');
-  $('app').innerHTML=`<div class="sheet"><div class="wrap" style="padding-bottom:120px">
+  $('app').innerHTML=`<div class="sheet"><div class="wrap mfw" style="padding-bottom:120px">
     <div class="bar1"><button class="back bk2" id="bk">‹ Huỷ</button><b>${y?'Sửa món':'Món mới'}</b><span style="width:64px"></span></div>
-    <input class="msq mten" id="m_t" value="${v('ten')}" placeholder="Tên món" aria-label="Tên món">
-    <div class="msrc" style="margin-top:12px">${MON_LOAI.concat(S.lo.filter(n=>!MON_LOAI.includes(n))).map(n=>`<button type="button" class="fc${S.lo.includes(n)?' on':''}" data-lo="${esc(n)}">${esc(n)}</button>`).join('')}</div>
-    <textarea class="msq mta" id="m_n" placeholder="Nguyên liệu (mỗi dòng một thứ)" aria-label="Nguyên liệu" style="margin-top:12px">${v('nl')}</textarea>
-    <textarea class="msq mta" id="m_c" placeholder="Cách nấu sơ sơ" aria-label="Cách nấu" style="margin-top:10px">${v('cach')}</textarea>
-    ${S.anh?`<img class="mph" src="${S.anh}" alt="">`:''}
+    <div class="mf1"><input class="msq mten" id="m_t" value="${v('ten')}" placeholder="Tên món" aria-label="Tên món">
+    <div class="msrc" style="margin-top:12px">${MON_LOAI.concat(S.lo.filter(n=>!MON_LOAI.includes(n))).map(n=>`<button type="button" class="fc${S.lo.includes(n)?' on':''}" data-lo="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="mf2">    <textarea class="msq mta" id="m_n" placeholder="Nguyên liệu (mỗi dòng một thứ)" aria-label="Nguyên liệu" style="margin-top:12px">${v('nl')}</textarea>
+    <textarea class="msq mta" id="m_c" placeholder="Cách nấu sơ sơ" aria-label="Cách nấu" style="margin-top:10px">${v('cach')}</textarea></div>
+    <div class="mf3">${S.anh?`<img class="mph" src="${S.anh}" alt="">`:''}
     <div class="mbt"${S.anh?'':' style="grid-template-columns:1fr"'}><button class="cta ghost" id="m_p">📷 ${S.anh?'Đổi ảnh':'Thêm ảnh'}</button>${S.anh?'<button class="cta ghost" id="m_x">Bỏ ảnh</button>':''}</div>
-    <input class="msq" id="m_l" type="url" inputmode="url" value="${v('link')}" placeholder="Link video (nếu có)" aria-label="Link video" style="margin-top:10px">
+    <input class="msq" id="m_l" type="url" inputmode="url" value="${v('link')}" placeholder="Link video (nếu có)" aria-label="Link video" style="margin-top:10px"></div>
     <input type="file" id="m_f" accept="image/*" hidden>
   </div><div class="bar"><button class="cta" id="m_ok">Lưu món</button></div></div>`;
-  const keep=()=>{S.fv={ten:$('m_t').value,link:$('m_l').value,nl:$('m_n').value,cach:$('m_c').value};};
-  const out=()=>{delete S.anh;delete S.fv;delete S.lo;};
+  const keep=()=>{S.fv={ten:$('m_t').value,link:$('m_l').value,nl:$('m_n').value,cach:$('m_c').value};
+    monNhapSet(S.lo.length||S.anh||Object.values(S.fv).some(t=>t.trim())?{id:S.id||'',fv:S.fv,lo:S.lo,anh:S.anh||''}:null);};
+  ['m_t','m_n','m_c','m_l'].forEach(i=>$(i).oninput=keep);
+  const out=()=>{monNhapSet(null);delete S.anh;delete S.fv;delete S.lo;};
   $('bk').onclick=()=>{out();S=y?{v:'mond',id:y.id,...bk}:{v:'mon',...bk};render();};
-  document.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const n=b.dataset.lo;S.lo=S.lo.includes(n)?S.lo.filter(x=>x!==n):S.lo.concat(n);b.classList.toggle('on',S.lo.includes(n));});
+  document.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const n=b.dataset.lo;S.lo=S.lo.includes(n)?S.lo.filter(x=>x!==n):S.lo.concat(n);b.classList.toggle('on',S.lo.includes(n));keep();});
   $('m_p').onclick=()=>$('m_f').click();
-  if($('m_x'))$('m_x').onclick=()=>{keep();S.anh='';render();};
+  if($('m_x'))$('m_x').onclick=()=>{S.anh='';keep();render();};
   $('m_f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;keep();const img=new Image(),url=URL.createObjectURL(fl);
     img.onload=()=>{const k=Math.min(1,480/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);S.anh=cv.toDataURL('image/jpeg',.6);render();};
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);if(S.v!=='monf')return;S.anh=cv.toDataURL('image/jpeg',.6);keep();render();};
     img.onerror=()=>{URL.revokeObjectURL(url);toast('không đọc được ảnh này');};img.src=url;};
   if(!y)setTimeout(()=>{const t=$('m_t');if(t&&!t.value)t.focus();},250);
   $('m_ok').onclick=()=>{const ten=$('m_t').value.trim();if(!ten){toast('ghi tên món đã nhé');$('m_t').focus();return;}
@@ -12305,7 +12404,16 @@ function showCrash(e){try{stopCam();}catch(_){}
       localStorage.setItem(LK,JSON.stringify(v));localStorage.removeItem('quetchi_taisan');}catch(_){localStorage.removeItem('quetchi_taisan');}
     location.reload();};
   document.getElementById('c_home').onclick=()=>{S={v:'home'};render();};}
-let _lastV=null;const _render=render;render=function(){try{_render();const ap=document.getElementById('app');if(ap)ap.classList.toggle('anim',S.v!==_lastV&&!matchMedia('(prefers-reduced-motion: reduce)').matches);_lastV=S.v;   /* 08/10: trước đây quên tắt → mỗi lần bấm số ở màn mã là cả màn trồi lại, nhấp nháy */}catch(e){showCrash(e);}};
+/* ANDROID (17/12): vuốt/nút Quay lại từng thoát thẳng khỏi app. Giờ nó lùi một màn như nút ‹; đang ở Sổ thì mới thoát. iPhone không đụng tới. */
+const AND=VO&&/Android/.test(navigator.userAgent);let boPop=false;
+function luiMan(){if(!AND)return;const sau=history.state&&history.state.qc;
+  if(S.v!=='home'&&!sau&&!boPop)history.pushState({qc:1},'');else if(S.v==='home'&&sau&&!boPop){boPop=true;history.back();}}
+if(AND)window.addEventListener('popstate',()=>{if(boPop){boPop=false;luiMan();return;}
+  const bang=document.querySelector('.ash');if(bang){bang.click();luiMan();return;}
+  if(S.v==='home')return;
+  if(S.v==='monf'){S={v:S.id?'mond':'mon',id:S.id,mf:S.mf,mq:S.mq};render();return;}   /* lùi ≠ Huỷ: chữ đang gõ vẫn còn trong nháp */
+  const b=$('cx')||$('bk');if(b&&!(rong()&&S.v==='mond'))b.click();else{S={v:'home'};render();}});
+let _lastV=null;const _render=render;render=function(){try{_render();luiMan();const ap=document.getElementById('app'),vk=rong()&&S.v==='mond'?'mon':S.v;if(ap)ap.classList.toggle('anim',vk!==_lastV&&!matchMedia('(prefers-reduced-motion: reduce)').matches);_lastV=vk;   /* 08/10: trước đây quên tắt → mỗi lần bấm số ở màn mã là cả màn trồi lại, nhấp nháy */}catch(e){showCrash(e);}};
 window.addEventListener('error',e=>{if(!document.querySelector('.tabs')&&!document.querySelector('.sheet'))showCrash(e.error||e.message);});
 window.addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason||'');if(/Firebase|fetch|network|Load failed/i.test(m))return;
   if(!document.querySelector('.tabs')&&!document.querySelector('.sheet'))showCrash(e.reason);});
